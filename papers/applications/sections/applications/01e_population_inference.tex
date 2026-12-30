@@ -1,0 +1,13 @@
+\paragraph{Monte Carlo and population inference.}
+For i.i.d. data, the two-sided Dvoretzky--Kiefer--Wolfowitz--Massart
+inequality \cite{massart} gives, with probability at least \(1-\eta\),
+simultaneously for all \(t>0\),
+\[
+ P(Y\ge t)\le \widehat P_n(t)+\sqrt{\frac{\log(2/\eta)}{2n}}.
+\]
+Use the left limits of the distribution functions to include atoms.
+Either empirical bound above can replace \(\widehat P_n(t)\), which is
+useful when only \(n\) and \(s_n\) have been retained.
+For known population \(s\), \eqref{eq:tail} applies directly and
+decays as \(s/[e t\log(t/s)]\).
+

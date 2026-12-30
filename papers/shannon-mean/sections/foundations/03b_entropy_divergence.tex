@@ -1,0 +1,55 @@
+\subsubsection{Shannon and R\'enyi entropy, divergence and effective diversity}\label{sec:entropy-divergence}
+Let \(B=S_1(x)\), \(q_j=x_j/B\), and \(u_n=(1/n,\ldots,1/n)\).
+For a probability vector \(q\) write
+\[
+ \ent(q)=-\sum_jq_j\log q_j,\qquad
+ \ent_p(q)=\frac{1}{1-p}\log\sum_j q_j^p\quad(p>0,\ p\ne1).
+\]
+Differentiating \(\log\sum q_j^p\) at one gives \(\ent_1=\ent\) by
+continuity (sum over the support). Define the R\'enyi mean
+\(R_p(x)=(S_p(x)/S_1(x))^{1/(p-1)}\) for \(p>0\), \(p\ne1\),
+and \(R_1=\Sh\) by continuity.
+
+With this notation the entropy identities are
+\[
+ \Sh(x)=B e^{-\ent(q)},\qquad
+ R_p(x)=B e^{-\ent_p(q)},\qquad
+ H_p(x)=B n^{-1/p}e^{-(p-1)\ent_p(q)/p}.
+\]
+The effective diversity (Hill number) \(B/R_p(x)=e^{\ent_p(q)}\)
+equals \(k\) for uniform mass on \(k\) classes \cite{hill}.
+
+\begin{remark}[Lehmer and R\'enyi means]
+The R\'enyi mean can also be compared with the Lehmer mean using
+the convexity established in Proposition~\ref{prop:monotone}.
+For positive $x$ and $r>1$ set $L_r=S_r/S_{r-1}=G_{r,r-1}^{[n]}$ and recall that
+$R_r=(S_r/S_1)^{1/(r-1)}=G_{r,1}^{[n]}$.
+For $f(s)=\log S_s(x)$ this convexity gives
+\[
+  f(1)\leq(r-1)f(r-1)+(2-r)f(r),\qquad 1<r<2.
+\]
+Equivalently, $L_r\leq R_r$. At $r=2$ these means coincide, and
+for $r>2$ the inequality reverses, by convexity at $r-1$ between $1$ and $r$. As $r\downarrow1$, $L_r\to H_1$ and
+$R_r\to\Sh$, recovering the inequality in Theorem~\ref{thm:am}.
+\end{remark}
+
+Relative to the uniform law, the Kullback--Leibler and R\'enyi divergences
+are \(D_1(q\|u_n)=\log n-\ent(q)\) and
+\(D_p(q\|u_n)=\log n-\ent_p(q)\) \cite{veh}.
+Thus \(\log(\Sh/H_1)=D_1\), and Theorem~\ref{thm:am} is exactly
+nonnegativity of relative entropy. For \(p>1\),
+\[
+ \log\frac{\Sh(x)}{H_p(x)}
+ =D_1(q\|u_n)-\frac{p-1}{p}D_p(q\|u_n).
+\]
+Consequently Theorem~\ref{thm:main} determines the exact range of orders
+for which the entire entropy diagram lies in the half-plane
+\begin{equation}\label{eq:entropyline}
+ \ent(q)\le\frac{\log n}{p}+\frac{p-1}{p}\ent_p(q)
+ \qquad(1<p\le p_n).
+\end{equation}
+The entropy and divergence identities and the bound extend to the closed
+probability simplex by continuity.
+For \(n\ge3\) and \(p=p_n\), the nonuniform equality vector also shows
+that the factor \(p/(p-1)\) in \(D_p\le[p/(p-1)]D_1\) is optimal:
+\(D_1\) is strictly positive there.

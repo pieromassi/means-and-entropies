@@ -1,0 +1,37 @@
+\paragraph{Comparison with the best \(k\) actions.}
+Write \(\overline v_k=k^{-1}\sum_{j=1}^k v_{(j)}\) for the average of the \(k\)
+largest scores.
+A policy choosing uniformly among those actions earns \(\overline v_k\). To
+compare it with a Boltzmann policy, allow a loss of \(\log(n/k)/\omega\), which
+decreases as \(k\) increases at fixed \(n\). This allowance follows directly from the
+mellowmax formula. Keeping the largest \(k\) terms and using Jensen's inequality
+gives
+\[
+  M_\omega(v)\ge \frac1\omega\log\!\left(\frac{k}{n}e^{\omega\overline v_k}\right)
+   =\overline v_k-\frac{\log(n/k)}{\omega}.
+\]
+Thus meeting the mellowmax target guarantees all \(n\) comparisons. If these
+comparisons alone are required, one can lower the inverse temperature.
+
+\begin{corollary}\label{cor:policy}
+For \(\beta>0\) the exact worst loss relative to the average of the best \(k\)
+scores is
+\begin{equation}\label{eq:policy-loss}
+  \sup_{v\in\mathbb R^n}\{\overline v_k-T_\beta(v)\}=\frac{1}{\beta}W\!\left(\frac{n-k}{e k}\right).
+\end{equation}
+Consequently the smallest fixed \(\beta\) satisfying
+\(T_\beta(v)\ge\overline v_k-\omega^{-1}\log(n/k)\) for every \(v\) and every
+\(k\) is \(\omega/q_n\).
+\end{corollary}
+\begin{proof}
+Set \(y_i=e^{\beta v_i}\). The arithmetic--geometric mean inequality and
+\eqref{eq:top-k} give
+\[
+  e^{\beta\overline v_k}\le\frac1k\sum_{j=1}^k y_{(j)}
+       \le\Sh(y)e^{w_k}=e^{\beta T_\beta(v)+w_k}.
+\]
+Taking \(k\) scores equal to \(w_k/\beta\) and the remaining scores equal to
+\(-1/\beta\) gives equality throughout. For \(k=n\) the loss is at most zero.
+For \(k<n\) the required condition is \(\beta\ge\omega w_k/\log(n/k)\). The
+largest of these thresholds is \(\omega/q_n\) by Theorem~\ref{thm:count-order}.
+\end{proof}

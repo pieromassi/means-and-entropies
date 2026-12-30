@@ -1,0 +1,35 @@
+The finite-sample bound in \eqref{eq:tail} answers a question about a
+given threshold. Conversely, if the number of exceedances is prescribed,
+how large can the threshold be? Write \(y_{(1)}\ge\cdots\ge y_{(n)}\)
+and \(K(t)=n\widehat P_n(t)\). For \(s_n=s>0\) the preceding construction gives
+\begin{equation}\label{eq:exact-count}
+ \max_{\Sh(y)=s}K(t)=\lfloor nB(t/s)\rfloor,\qquad t>s.
+\end{equation}
+Inverting this formula gives a bound for \(y_{(k)}\). The same bound
+holds for the average of the largest \(k\) entries.
+
+\begin{proposition}[Largest entries]\label{prop:largest}
+Let \(W\) be the inverse of \(w\mapsto we^w\) on \([0,\infty)\).
+For \(1\le k\le n\), put \(w_k=W((n-k)/(ek))\). Then
+\begin{equation}\label{eq:top-k}
+ y_{(k)}\le\frac1k\sum_{j=1}^k y_{(j)}\le s e^{w_k}.
+\end{equation}
+For each fixed \(k\), both inequalities are equalities for the vector
+with \(k\) entries \(se^{w_k}\) and \(n-k\) entries \(s/e\).
+\end{proposition}
+\begin{proof}
+Set \(z_i=y_i/s\), \(h(z)=z\log z\), and let \(a\) be the average
+of the largest \(k\) entries of \(z\). Since \(\sum_i h(z_i)=0\),
+Jensen's inequality gives
+\[
+ kh(a)\le\sum_{j=1}^k h(z_{(j)})
+      =-\sum_{j=k+1}^n h(z_{(j)})\le (n-k)/e.
+\]
+If \(a\le1\) the result is immediate. Otherwise use the strict increase
+of \(h\) on \([1,\infty)\) and \(h(e^{w_k})=(n-k)/(ek)\).
+The displayed calculation gives equality at the stated vector.
+\end{proof}
+
+For instance, in a sample of 100 nonnegative losses the mean of the ten
+largest losses is at most \(s\exp W(9/e)\simeq3.0072s\). This is the
+empirical expected shortfall for the upper tenth of the sample \cite{AT}.

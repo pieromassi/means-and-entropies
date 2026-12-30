@@ -1,0 +1,57 @@
+# Python environments, caches, coverage, and packaging metadata
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+*.egg-info/
+/numerics/shannon_mean/dist/
+/numerics/shannon_mean/build/
+
+# LaTeX outputs. Keep the figure PDFs and papers/shannon-mean.pdf.
+/papers/*/build/
+/papers/**/*.aux
+/papers/**/*.log
+/papers/**/*.out
+/papers/**/*.toc
+/papers/**/*.fls
+/papers/**/*.fdb_latexmk
+/papers/**/*.synctex
+/papers/**/*.synctex.gz
+/papers/**/*.blg
+/papers/**/*.bbl
+/papers/**/*.idx
+/papers/**/*.ilg
+/papers/**/*.ind
+/papers/**/*.lof
+/papers/**/*.lot
+/papers/**/*.bcf
+/papers/**/*.run.xml
+/papers/.shannon-mean.pdf-*
+
+# Local research note and workspace dumps
+/biblio
+/papers/shannon-mean/tangent_line_note.tex
+/papers/shannon-mean/tangent_line_note.pdf
+/structure.txt
+/CHANGES.md
+pn_explorer.html
+
+# Lean build outputs
+.lake/
+*.olean
+*.ilean
+
+# OS and editor scratch files
+Thumbs.db
+Desktop.ini
+.DS_Store
+*~
+*.swp
+*.swo
+*.bak

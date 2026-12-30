@@ -1,0 +1,130 @@
+\subsection{The lower bound}\label{sec:lower-bound}
+After rescaling a vector so that its coordinates sum to $n$, each
+coordinate lies in $[0,n]$. The following scalar inequality can
+therefore be applied to all coordinates and then averaged.
+
+\begin{lemma}\label{lem:majorant}
+Let $\alpha>1$ and $1<p<2$, and suppose that
+\[
+    \alpha^p \le 1+p\alpha\log\alpha.
+\]
+Then
+\[
+    x^p \le 1+px\log x
+    \qquad \text{for every } x\in[0,\alpha].
+\]
+\end{lemma}
+
+\begin{proof}
+Define $f(x)=1+px\log x-x^p$ for $x\ge 0$. For $x>0$, we have
+\[
+    f'(x)
+    =p\bigl(1+\log x-x^{p-1}\bigr)
+    =p\,g(\log x),
+    \qquad
+    g(u)=1+u-e^{(p-1)u}.
+\]
+
+First, let $0<x<1$ and set $u=\log x<0$. Since $0<p-1<1$,
+\[
+    e^{(p-1)u}\ge 1+(p-1)u>1+u.
+\]
+Thus $g(u)<0$, so $f'(x)<0$ on $(0,1)$. By continuity at the
+endpoints, $f$ attains its minimum on $[0,1]$ at $x=1$, where
+$f(1)=0$.
+
+Now consider $x\ge 1$, so that $u=\log x\ge 0$. Differentiating
+$g$, we obtain
+\[
+    g'(u)=1-(p-1)e^{(p-1)u},
+    \qquad
+    g''(u)=-(p-1)^2e^{(p-1)u}<0.
+\]
+Hence $g'$ is strictly decreasing. Since $g'(0)=2-p>0$ and
+$g'(u)\to-\infty$ as $u\to\infty$, there is a unique $u_0>0$
+such that $g'(u_0)=0$. Thus $g$ increases strictly on $[0,u_0]$
+and decreases strictly on $[u_0,\infty)$. In particular,
+$g(u_0)>g(0)=0$. Since $g(u)\to-\infty$ as $u\to\infty$,
+there is a unique $u_*>u_0$ such that $g(u_*)=0$.
+
+It follows that $g(u)>0$ for $0<u<u_*$ and $g(u)<0$ for $u>u_*$.
+Since $f'(x)=p\,g(\log x)$, the function $f$ increases on
+$[1,e^{u_*}]$ and decreases on $[e^{u_*},\infty)$.
+
+Thus the minimum of \(f\) on \([1,\alpha]\) occurs at an endpoint.
+Both \(f(1)=0\) and \(f(\alpha)\ge0\), the latter by hypothesis.
+
+Combining this with the estimate on $[0,1]$ gives $f(x)\ge 0$
+for every $x\in[0,\alpha]$.
+\end{proof}
+
+\begin{proposition}\label{prop:lower}
+For each $n\ge2$ there is a unique $b_n\in(1,2)$ satisfying
+\begin{equation}\label{eq:lower-root}
+    n^{b_n-1}=b_n L+1/n.
+\end{equation}
+Every $p\in[1,b_n]$ satisfies $H_p(x)\le\Sh(x)$ for every positive
+vector $x$ of dimension $n$. In particular, $b_n\le p_n$.
+\end{proposition}
+
+\begin{proof}
+With $\alpha=n$, the endpoint hypothesis of Lemma~\ref{lem:majorant}
+is $n^p\le 1+pnL$. Dividing by $n$ and taking logarithms gives
+$k(p)\le0$, where
+\[
+    k(p)=(p-1)L-\log(pL+1/n).
+\]
+We have $L+1/n>1$, since $\log n=\int_1^n dx/x>(n-1)/n$.
+Consequently $k(1)<0$, and on $[1,2]$ we have
+\[
+    k'(p)=L\left(1-\frac{1}{pL+1/n}\right)>0.
+\]
+At the other endpoint, $k(2)>0$ is equivalent to
+$n-1/n>2\log n$. Indeed, $s-1/s-2\log s$ vanishes at $s=1$
+and has derivative $(1-1/s)^2>0$ for $s>1$.
+Hence $k$ has a unique zero $b_n\in(1,2)$, and the endpoint
+hypothesis holds throughout $[1,b_n]$.
+
+Fix $1<p\le b_n$ and a positive vector $x$. By homogeneity, we
+may replace $x$ by $y=nx/(\sum_j x_j)$, for which $\sum_j y_j=n$.
+Put $D=n^{-1}\sum_j y_j\log y_j=\log\Sh(y)$. Jensen's inequality
+for $s\log s$ gives $D\ge0$. Applying Lemma~\ref{lem:majorant}
+to each $y_j$ and averaging yields
+\[
+    \frac1n\sum_j y_j^p\le 1+pD,
+    \qquad
+    \log H_p(y)\le\frac1p\log(1+pD)\le D=\log\Sh(y).
+\]
+The case $p=1$ follows from Theorem~\ref{thm:am}.
+In particular, $b_n$ itself belongs to the set of admissible
+exponents whose supremum defines $p_n$.
+\end{proof}
+
+\begin{proposition}\label{prop:lower-rate}
+For every $n\ge3$,
+\[
+    \frac{\ell}{L}< b_n-1\le p_n-1.
+\]
+As $n\to\infty$,
+\[
+    b_n-1=\frac{\ell}{L}
+             +O\!\left(\frac{\ell}{L^2}\right).
+\]
+\end{proposition}
+
+\begin{proof}
+Set $d=b_n-1>0$. Factoring $L$ on the right of
+\eqref{eq:lower-root} and taking logarithms gives the identity
+\[
+    Ld=\ell+\log\!\left(1+d+\frac{1}{nL}\right).
+\]
+The logarithm is positive, which already proves $d>\ell/L$.
+For the upper estimate, use $\log(1+z)\le z$ to obtain
+$(L-1)d\le\ell+1/(nL)$. Since $L>1$ for $n\ge3$, subtraction
+of $\ell/L$ now gives the explicit error bound
+\[
+    0<d-\frac{\ell}{L}
+    \le \frac{\ell+1/n}{L(L-1)}.
+\]
+The asserted asymptotic follows.
+\end{proof}

@@ -1,0 +1,18 @@
+We use \(u=\log A\), so that even in dimension \(10^{300}\) the search
+takes place on a moderate scale. Put
+\[
+  f(u)=\log\!\left(1+\frac{e^u-1}{n}\right),\qquad
+  t(u)=\log x_{e^u}
+      =\log\!\left(\frac{(n-1)f(u)}{u-f(u)}\right).
+\]
+Then \(P_n(e^u)=u/t(u)\) can be evaluated without solving for $p$ at each trial point.
+At the left endpoint, expansion at fixed \(n\) gives
+\(t(u)=u/2+O(u^2)\), so we set the limiting value to \(2\).
+We use \texttt{expm1} and \texttt{log1p} for small arguments and
+extra precision for \(0<u<0.05\), where \(x_{e^u}\) is close to one.
+For \(u>\log n\), the identity
+\[
+  u-f(u)=\log n-\log\!\left(1+(n-1)e^{-u}\right)
+\]
+avoids cancellation on the right tail.
+

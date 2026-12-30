@@ -1,0 +1,60 @@
+For a probability vector \(q\), the identity
+\(\Sh(nq)=\exp D(q\Vert u)\) relates the mean comparison to the cost
+of replacing the uniform law \(u\) by \(q\). We first apply it to a
+maximization problem over probability vectors.
+
+\paragraph{Losses under an entropy constraint.}
+Let \(c_1,\ldots,c_n\) be losses on \(n\) equally likely scenarios.
+The maximal expected loss under a relative entropy budget \(\delta\ge0\)
+is \(R_\delta(c)=\sup_{D(q\Vert u)\le\delta}\sum_i q_i c_i\).
+The exact problem has a scalar dual \cite{hu}. A moment bound is useful
+when only selected summaries of the losses are available.
+
+\begin{proposition}\label{prop:robust-loss}
+Fix \(p>1\) and \(h=p/(p-1)\). The estimate
+\begin{equation}\label{eq:dro}
+ R_\delta(c)\le z+e^\delta
+       \left(\frac1n\sum_i(c_i-z)_+^h\right)^{1/h}
+\end{equation}
+holds for all \(\delta\ge0\), \(c\in\mathbb R^n\) and \(z\in\mathbb R\) if and
+only if \(p\le p_n\).
+\end{proposition}
+\begin{proof}
+For \(p\le p_n\), \(H_p(nq)\le\Sh(nq)=\exp D(q\Vert u)\).
+H\"older's inequality under \(u\) bounds
+\(\sum q_i(c_i-z)\) by \(H_p(nq)H_h((c-z)_+)\), proving \eqref{eq:dro}.
+If \(p>p_n\), choose \(q\) with \(H_p(nq)>\exp D(q\Vert u)\).
+Set \(\delta=D(q\Vert u)\), \(z=0\) and \(c_i=(nq_i)^{p-1}\).
+H\"older's inequality is an equality, and this feasible \(q\)
+already exceeds the proposed upper bound.
+\end{proof}
+
+The conjugate order \(h\) decreases with \(p\), so the tightest bound
+in this family uses \(p_n\). The shift may be optimized, as in related
+formulas for power divergences \cite{dn}. For the ten losses
+\((0,0,0,0,0,0,1,2,4,8)\) Table~\ref{tab:robust-loss} uses
+\(\widehat p_{10}\simeq1.84644\). The first numerical column uses
+\(q_i\propto\exp(\lambda c_i)\) with \(D(q\Vert u)=\delta\).
+The optimized column minimizes the right side of \eqref{eq:dro} in
+\(z\), with \((c_i-z)_+=\max\{c_i-z,0\}\). The last uses Pinsker's inequality
+\(R_\delta\le1.5+8\sqrt{\delta/2}\).
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}rrrrr@{}}
+\hline
+\(\delta\)&\(R_\delta\)&Optimized shift&\(z=0\)&Pinsker\\
+\hline
+0.02&2.027&2.053&3.180&2.300\\
+0.10&2.743&2.796&3.445&3.289\\
+0.50&4.517&5.104&5.140&5.500\\
+1.00&5.908&7.772&8.474&7.157\\
+\hline
+\end{tabular}
+\caption{Maximal expected loss and three upper bounds for the same ten
+losses. Entries are rounded to three decimal places.}
+\label{tab:robust-loss}
+\end{table}
+At \(\delta=0.02\), optimizing the shift reduces the bound from
+\(3.180\) to \(2.053\), compared with a worst expected loss of \(2.027\).
+At \(\delta=1\) the elementary Pinsker bound is tighter, and the
+unshifted bound even exceeds the largest loss.

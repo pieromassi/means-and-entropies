@@ -1,0 +1,20 @@
+\paragraph{Finite Bayesian models and free energy.}
+Given positive likelihoods \(L_i\) under prior \(w\), put
+\(F(b)=\log\sum_i w_i L_i^b\). The log evidence \(F(1)\) equals
+the tempered posterior mean log likelihood \(F'(b_*)\) at a unique temperature
+parameter for nonconstant likelihoods. This is the matching condition
+of Watanabe \cite{watanabe}. Taking \(v_i=\log L_i\) and \(\omega=1\)
+gives \(0<b_*\le1/p(w)\). The dimension counts hypotheses, independently
+of the number of observations. Likewise for energies \(E_i\), the
+normalized free energy \(-M_\omega(-E)\) bounds the mean energy from
+above at inverse temperature \(\omega/p_n\) for equally weighted
+microstates. Grouping by energy level requires the corresponding
+degeneracy weights.
+
+\paragraph{Exponential and Esscher premiums.}
+For a loss \(X\) on finitely many scenarios, the exponential premium
+\(\omega^{-1}\log\mathbb E e^{\omega X}\) and the Esscher premium
+\(\mathbb E[Xe^{\beta X}]/\mathbb E e^{\beta X}\) are the two operators of
+Section~\ref{sec:weights} with the scenario probabilities as base weights
+\cite{fk}. Thus \(\omega/p(w)\) is the smallest fixed Esscher parameter
+that dominates the exponential premium for every loss vector on this space.

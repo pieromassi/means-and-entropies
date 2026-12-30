@@ -1,0 +1,26 @@
+\begin{abstract}
+Give each positive observation a weight proportional to its size.
+The resulting geometric mean is the Gini mean $G_{1,1}$, which we call
+the Shannon mean. It is at least the ordinary arithmetic mean. How far
+can we raise the order of the power mean and retain this inequality?
+For $n$ observations the largest admissible order $p_n$ decreases
+strictly from $p_2=2$ to $1$, with
+$p_n-1\sim(\log\log n)/\log n$.
+For $n\ge3$, an explicit one-variable minimization gives $p_n$.
+The nonconstant equality vector is unique up to scaling and
+permutation, with one large entry and $n-1$ equal smaller entries.
+For a fixed finite reference probability law with at least two
+positive-mass atoms, its least positive atom mass determines the sharp
+order for the corresponding weighted means.
+
+Let $s$ be the Shannon mean of the original $n$ observations.
+Bounding the fraction of entries at least $t>s$ by $(s/t)^q$ is a
+weaker requirement than bounding the whole moment. Its sharp exponent is
+$q_n=\log n/W((n-1)/e)>p_n$, where $W$ is the principal Lambert function,
+and $q_n-p_n\sim1/\log n$. Both orders lie at the critical scale for a
+strong law. For deterministic finite orders $r_n\ge1$, the empirical power
+means of independent copies of $Y$ converge almost surely to
+$\mathbb E Y$ for every nonnegative law with $0<\mathbb E Y<\infty$ and
+$\mathbb E[Y\log^+Y]<\infty$ exactly when $n^{r_n-1}=O(\log n)$.
+The same criterion characterizes universal convergence in probability.
+\end{abstract}

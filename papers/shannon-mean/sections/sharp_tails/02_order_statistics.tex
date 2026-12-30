@@ -1,0 +1,182 @@
+\subsection{Order statistics and the sharp tail exponent}
+
+The count bound answers how many entries can reach a given threshold.
+Inverting \eqref{eq:exact-count} bounds the \(k\)th largest entry.
+A direct application of Jensen's inequality gives the same bound on
+the average of the \(k\) largest entries.
+
+\begin{proposition}[Largest entries]\label{prop:largest}
+Let \(W\) be the inverse of \(w\mapsto we^w\) on \([0,\infty)\).
+Let \(s_y=\Sh(y)>0\) and let \(y_{(1)}\ge\cdots\ge y_{(n)}\) be the decreasing rearrangement of $y$.
+For \(1\le k\le n\), put \(\ell_k=W((n-k)/(ek))\). Then
+\begin{equation}\label{eq:top-k}
+ y_{(k)}\le\frac1k\sum_{j=1}^k y_{(j)}\le s_y e^{\ell_k}.
+\end{equation}
+For each fixed \(k\), both inequalities are equalities for the vector
+with \(k\) entries \(s_y e^{\ell_k}\) and \(n-k\) entries \(s_y/e\).
+\end{proposition}
+\begin{proof}
+Set \(z_i=y_i/s_y\), \(h(z)=z\log z\), and let \(a\) be the average
+of the largest \(k\) entries of \(z\). Since \(\sum_i h(z_{(i)})=\sum_i h(z_i)=0\),
+Jensen's inequality gives
+\[
+ kh(a)\le\sum_{j=1}^k h(z_{(j)})
+      =-\sum_{j=k+1}^n h(z_{(j)})\le (n-k)/e.
+\]
+If \(a\le1\) the result is immediate. Otherwise use the strict increase
+of \(h\) on \([1,\infty)\) and \(h(e^{\ell_k})=(n-k)/(ek)\).
+The displayed calculation gives equality at the stated vector.
+\end{proof}
+
+\begin{remark}
+In the softmax setting introduced in Section~\ref{sec:exact-reduction},
+take $y_j=e^{\beta z_j}$ with $\beta>0$.
+Then $\log s_y=\beta B_\beta(z)$, where $B_\beta$ is the
+Boltzmann softmax average. The case $k=1$ of
+Proposition~\ref{prop:largest} gives
+\[
+  0\leq \max_j z_j-B_\beta(z)
+  \leq \frac{1}{\beta}W\!\left(\frac{n-1}{e}\right),
+\]
+recovering the known softmax bias bound \cite[Lemma~6]{Aghaei}.
+\end{remark}
+
+Define the sharp tail exponent by
+\[
+ q_n=\sup\{q>0:\widehat P_y(t)\le(s_y/t)^q
+       \text{ for every nonnegative nonzero }y\in\mathbb R^n
+       \text{ and }t>s_y\}.
+\]
+By Markov's inequality and the sharp mean comparison,
+$\widehat P_y(t)\le(H_{p_n}(y)/t)^{p_n}\le(s_y/t)^{p_n}$.
+Thus $p_n$ belongs to the defining set and $q_n\ge p_n$.
+
+\begin{theorem}\label{thm:count-order}
+For \(n\ge2\), the sharp tail exponent is
+\begin{equation}\label{eq:count-order}
+ q_n=\frac{\log n}{W((n-1)/e)}.
+\end{equation}
+Moreover, \(q_n>p_n\) for all \(n\ge2\) and
+\(q_n-p_n\sim1/\log n\).
+\end{theorem}
+\begin{proof}
+Fix $q>0$. We seek a necessary and sufficient condition for
+$\widehat P_y(t)\leq(s_y/t)^q$ to hold for every $y$ and $t>s_y$.
+Write $k=K_y(t)$, the number of entries at least $t$. If $k=0$
+the inequality is trivial; otherwise $1\leq k<n$, since all entries
+at least $t$ would imply $\Sh(y)\geq t$.
+By Proposition~\ref{prop:largest},
+\[
+  t\leq y_{(k)}\leq s_y e^{\ell_k},\qquad
+  \ell_k=W\left(\frac{n-k}{ek}\right)>0.
+\]
+Thus $(s_y/t)^q\geq e^{-q\ell_k}$. The desired bound holds for
+every such vector and threshold if
+\[
+  \frac{k}{n}\leq e^{-q\ell_k}\quad (1\leq k<n).
+\]
+These conditions are also necessary: for each $k$, the equality
+vector in Proposition~\ref{prop:largest} has $k$ entries $s e^{\ell_k}$
+and the remaining entries $s/e$, with Shannon mean $s$.
+At $t=s e^{\ell_k}>s$ it has exactly $k$ exceedances and
+attains the corresponding threshold ratio. Since $\ell_k>0$,
+the admissibility conditions are equivalent to
+$q\leq\log(n/k)/\ell_k$ for every $1\leq k<n$. Hence
+\[
+  q_n=\min_{1\leq k<n}\frac{\log(n/k)}{\ell_k}.
+\]
+Put \(f(w)=\log(1+we^{w+1})\), so that \(f(\ell_k)=\log(n/k)\).
+For \(w\ge0\),
+\[
+ f''(w)=\frac{e^{w+1}(w+2-e^{w+1})}{(1+we^{w+1})^2}<0.
+\]
+Since \(f(0)=0\), \(f(w)/w\) decreases strictly on \((0,\infty)\).
+The largest \(\ell_k\) occurs at \(k=1\), giving \eqref{eq:count-order}.
+For the corresponding equality vector with \(s_y=1\), the power-mean
+comparison gives \(e^{p_n \ell_1}+(n-1)e^{-p_n}\le n\). In particular
+\(p_n \ell_1<\log n\).
+
+Write \(L=\log n\). From \(\ell_1+\log \ell_1=L-1+o(1)\) we first obtain
+\(\ell_1\sim L\) and then \(\ell_1=L-\log L-1+o(1)\). Consequently
+\[
+ q_n=1+\frac{\log L+1}{L}+o(1/L),\qquad
+ p_n=1+\frac{\log L}{L}+o(1/L),
+\]
+where the second expansion follows from Theorem~\ref{thm:bounds}.
+Subtracting proves the assertion.
+\end{proof}
+
+For a fixed threshold and sample size the exact count
+in~\eqref{eq:exact-count} is preferable. The weighted counterpart
+again depends on the least atom, as in Theorem~\ref{thm:weighted}.
+
+\begin{corollary}[Weighted tail exponent]
+\label{cor:weighted-tail-exponent}
+Let $w=(w_1,\ldots,w_m)$ be positive weights with
+$\sum_i w_i=1$ and $m\geq 2$, and write $a=\min_i w_i$.
+The largest $q>0$ such that
+\[
+  \sum_{\{i:y_i\geq t\}} w_i
+  \leq \left(\frac{s}{t}\right)^q,
+  \qquad s=\Sh_w(y),\quad t>s,
+\]
+for every nonnegative nonzero vector $y$, is
+\[
+  q(w)=\frac{\log(1/a)}{W((1-a)/(ea))}.
+\]
+\end{corollary}
+\begin{proof}
+If an exceedance event has positive mass \(b\), then \(b\geq a\),
+and the bound in Proposition~\ref{prop:sharp-population-tail} gives
+\(b<1\).
+Inverting that bound yields
+\[
+  \log(t/s)\leq W\!\left(\frac{1-b}{eb}\right)=:\ell(b).
+\]
+Thus the condition
+$q\leq\log(1/b)/\ell(b)$ suffices for the bound at that mass.
+As in Theorem~\ref{thm:count-order}, this quotient equals
+$f(\ell(b))/\ell(b)$, where $f(w)=\log(1+we^{w+1})$ is strictly concave
+and $f(0)=0$. Since $\ell(b)$ decreases with $b$, the quotient
+is smallest at $b=a$. This mass is realizable by an atom of smallest
+weight. Assign the value $s e^{\ell(a)}$ there and $s/e$ to all other
+atoms. The logarithmic moment at scale $s$ vanishes and the threshold
+$t=s e^{\ell(a)}$ has exceedance mass $a$, proving sharpness.
+\end{proof}
+
+Both \(p(w)=\pi(a)\) and \(q(w)\) depend only on the least atom,
+and \(a=1/n\) recovers \(p_n\) and \(q_n\).
+
+For the numerical comparison write $L=\log n$ and $w_n=W((n-1)/e)$.
+For large dimensions we evaluate $w_n$ using the Wright omega
+function $\Omega$, defined by $\Omega(x)+\log\Omega(x)=x$, so that
+\[
+  w_n=\Omega\bigl(L-1+\log(1-e^{-L})\bigr).
+\]
+The offset is then computed as
+\[
+  q_n-1=\frac{1+\log w_n-\log(1-e^{-L})}{w_n},
+\]
+avoiding both the construction of $n$ and subtraction of
+nearly equal quantities. For $p_n$ we use the numerical method
+of Section~\ref{sec:numerical-evaluation}. Figure~\ref{fig:pn-qn-comparison}
+compares the two offsets and the normalized difference
+$L(q_n-\widehat p_n)$.
+At \(n=2\), \(q_2\simeq2.489\) while \(p_2=2\). The normalized
+difference is about \(0.756\) at \(n=10^6\) and \(0.967\) at
+\(n=10^{300}\), illustrating its slow approach to \(1\).
+
+The numerical evaluation of the tail exponent and the code used to reproduce
+this comparison are included in the same
+\href{https://github.com/pieromassi/means-and-entropy/tree/main/numerics/shannon_mean}{numerical companion}.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/pn_qn_comparison.pdf}
+  \caption{Numerical comparison of the sharp power-mean and tail
+    exponents. The upper panel compares their offsets from one.
+    The lower panel shows the normalized difference
+    $L(q_n-\widehat p_n)$ and its asymptotic limit $1$, where
+    $L=\log n$.}
+  \label{fig:pn-qn-comparison}
+\end{figure}

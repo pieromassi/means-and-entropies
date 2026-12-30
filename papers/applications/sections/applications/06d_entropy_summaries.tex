@@ -1,0 +1,41 @@
+\paragraph{Effective sample size.}
+For normalized particle weights \(q\), put \(N_p=(\sum_i q_i^p)^{1/(1-p)}\) for
+\(p>1\), with \(N_1=\exp(-\sum_i q_i\log q_i)\). Exponentiating
+\eqref{eq:entropyline} and rearranging gives
+\[
+ N_p\ge n(N_1/n)^{p/(p-1)},\qquad 1<p\le p_n.
+\]
+At \(n=100\), \(N_1=80\), the admissible order \(1.4\) gives
+\(N_{1.4}\ge45.79\). Thus a resampling rule triggered by
+\(N_{1.4}<40\) cannot be activated by these weights. For \(n>2\) the comparison stops short of
+the variance-based size \(N_2=1/\sum_i q_i^2\). For that quantity
+one can use the fixed-entropy envelope of \cite{si}.
+
+\paragraph{Matrix approximation.}
+Normalize the squared singular values of a nonzero matrix to a
+probability vector \(q\), including zeros. The sum \(x\) of the
+largest \(k<n\) entries gives the fraction of Frobenius energy
+captured by a best rank-\(k\) approximation. Using squared singular
+values distinguishes this convention from the effective rank
+in \cite{rv}. Grouping the first \(k\) terms and their complement
+as in Proposition~\ref{prop:joint} gives
+\[
+ \operatorname{kl}(x\Vert k/n)\le\log(n/N_1).
+\]
+
+For \(n=100\), \(N_1=80\), solving the equality on \(x\ge0.1\)
+bounds the first ten components by \(34.76\%\) of the energy.
+At this value of \(x\), equal entries within each
+group attain this bound. A diagonal matrix with the corresponding
+square roots on its diagonal realizes the prescribed spectrum.
+
+\paragraph{Generalized entropy indices.}
+For equally weighted nonnegative data of positive mean \(\bar y\),
+put \(Z_i=y_i/\bar y\) and \(D=n^{-1}\sum_i Z_i\log Z_i\). Then
+\[
+  \operatorname{GE}(p)=\frac{n^{-1}\sum_i Z_i^p-1}{p(p-1)}
+  \le\frac{e^{pD}-1}{p(p-1)},\qquad 1<p\le p_n .
+\]
+This follows by applying the power-mean inequality to \(Z\). It gives
+a consistency check for two reported indices computed on the same
+population. Unequal weights require the order in Theorem~\ref{thm:weighted}.

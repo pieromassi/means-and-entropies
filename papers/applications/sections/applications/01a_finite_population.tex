@@ -1,0 +1,19 @@
+\paragraph{Finite population.}
+Let \(y_i\ge0\), \(n\ge2\), and let \(\widehat P_n(t)\) be the fraction
+of entries at least \(t>0\). Set
+\[
+ s_n=\exp\!\left(\frac{\sum_i y_i\log y_i}{\sum_i y_i}\right),
+\]
+with \(0\log0=0\) and \(s_n=0\) for an all-zero sample.
+Termwise Markov and the sharp exponent inequality give, for \(1\le p\le p_n\),
+\[
+ \widehat P_n(t)\le\frac1n\sum_i(y_i/t)^p
+  =(H_p(y)/t)^p\le(s_n/t)^p.
+\]
+Zeros enter by continuity. The last expression is smallest at \(p_n\)
+when \(t>s_n\). For a guaranteed numerical bound use a certified lower
+approximation to \(p_n\). If the moment is available, it gives the
+preceding, potentially smaller bound. For \(p>1\) and \(\bar y>0\),
+\((s_n/t)^p<\bar y/t\) exactly when
+\(t>s_n(s_n/\bar y)^{1/(p-1)}\).
+

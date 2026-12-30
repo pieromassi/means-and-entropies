@@ -1,0 +1,154 @@
+\subsubsection{Comparison of Gini means in successive dimensions}
+For real \(a,b\), the Gini mean \(G_{a,b}^{[n]}\) is given by
+\[
+ \log G_{a,b}^{[n]}(x)=
+ \begin{cases}
+ (\log S_a(x)-\log S_b(x))/(a-b),& a\ne b,\\
+ \LS_a(x)/S_a(x),&a=b .
+ \end{cases}
+\]
+Thus \(H_p=G_{p,0}^{[n]}\) in every dimension. The name Shannon mean is used here for
+\(\Sh=G_{1,1}^{[n]}\).
+Write \(\Gamma_n(I)\) for the set of parameter pairs
+\(((a,b),(c,d))\) giving \(G_{a,b}^{[n]}\le G_{c,d}^{[n]}\) on
+\(I^n\), and write \(\gamma(p)=((p,0),(1,1))\).
+
+For \(I=(0,\infty)\), the binary criterion recalled in
+\cite[Thm.~2]{gp} reduces, for \(p\ge1\), to \(p+0\le1+1\):
+its minimum-parameter test reads \(0\le1\) and its sign test reads
+\(1\le1\). Thus the binary threshold \(p_2=2\) is classical.
+The all-dimensional criterion in the same theorem orders the minima
+and maxima of the two parameter pairs separately. Here these conditions
+are \(0\le1\) and \(p\le1\). Together with the nesting
+\(\Gamma_{n+1}(I)\subseteq\Gamma_n(I)\) of \cite[Thm.~4]{gp}, this
+already implies \(\inf_{n\ge2}p_n=\lim_{n\to\infty}p_n=1\).
+Proposition~\ref{prop:limit} identifies explicit violating vectors.
+
+The perturbation in Proposition~\ref{prop:decrease} strengthens the
+common-mean extension argument of \cite[Theorem~4]{gp}.
+
+\begin{corollary}[Proper inclusion in successive dimensions]\label{cor:gini}
+For every \(n\ge2\) and \(p_{n+1}<p\le p_n\),
+\[
+ \gamma(p)\in\Gamma_n((0,\infty))\setminus\Gamma_{n+1}((0,\infty)).
+\]
+Moreover, \(\Gamma_{n+1}(I)\subsetneq\Gamma_n(I)\) for every positive
+interval \(I\) with nonempty interior.
+\end{corollary}
+\begin{proof}
+The first assertion is Theorem~\ref{thm:main}. For the second,
+take a positive \((n+1)\)-vector \(z\) violating the comparison at
+such a \(p\). For \(k>0\), writing \(x^k=(x_j^k)_j\), one has
+\[
+ G_{ka,kb}(x)=G_{a,b}(x^k)^{1/k}
+\]
+in both branches of the definition (suppress the dimension index).
+Thus \(((kp,0),(k,k))\) gives a valid comparison in dimension \(n\)
+on the entire half-line. Choose \(c\) in the interior of \(I\).
+For large \(k\), every entry of \(c z^{1/k}\) lies in \(I\).
+By the displayed identity and homogeneity this tuple still violates
+the scaled comparison in dimension \(n+1\). Apply the known nesting
+on the interior of \(I\) and extend the comparisons to any included
+endpoints by continuity.
+\end{proof}
+
+Conjecture~1 of Gr\"unwald and P\'ales \cite[Section~4]{gp} proposed that,
+for \(n\ge3\) and a positive interval \(I\) with
+\(0<a=\inf I<b=\sup I<\infty\), membership of
+\(((r,s),(p,q))\) in \(\Gamma_n(I)\) is equivalent to \(r+s\le p+q\)
+and the two comparisons \(G_{r,s}^{[n]}\le G_{p,q}^{[n]}\) at
+\((a,\ldots,a,b)\) and \((a,b,\ldots,b)\).
+
+\begin{proposition}[A counterexample to the endpoint criterion]\label{prop:gini-endpoint}
+For \(n=3\) and \(I=(1,4)\), the pair \(\gamma(2)\) satisfies
+the parameter-sum condition and both endpoint tests of Conjecture~1,
+but \(\gamma(2)\notin\Gamma_3(I)\). The failure persists for orders
+sufficiently close to two from below, with a strict parameter-sum inequality.
+\end{proposition}
+\begin{proof}
+For \(G_{2,0}=H_2\) and \(G_{1,1}=\Sh\) the parameter sums agree.
+Both tests at the endpoints of the open interval hold strictly:
+\[
+ \sqrt{6}<4^{2/3}\quad\text{at }(1,1,4),\qquad
+ \sqrt{11}<4^{8/9}\quad\text{at }(1,4,4),
+\]
+as \(6^3<4^4\) and \(11^9<4^{16}\). Yet at
+\((3/2,3/2,2)\in I^3\), homogeneity and the example \((3,3,4)\) give
+\(H_2>\Sh\). By continuity in the order, these three strict comparisons
+persist for orders slightly below two, where the parameter-sum
+inequality is strict.
+\end{proof}
+
+The online formalization record \cite{endpoint} independently documents
+a counterexample with off-diagonal parameters. On \(I=[1,3]\) with
+\(n=3\), \(G_{3,-1}\le G_{0,2}\) passes both endpoint tests and the
+parameter sums agree, yet the inequality reverses at \((1,1,5/3)\).
+Proposition~\ref{prop:gini-endpoint} gives a simple instance within
+the power-mean and Shannon-mean family studied here.
+
+Conjecture~2 of \cite[Section~4]{gp} concerns \(n\ge3\) and positive
+intervals with \(\inf(I\cdot I^{-1})=0\), including \((0,\infty)\).
+It proposed that \(G_{r,s}^{[n]}\le G_{p,q}^{[n]}\) on \(I^n\) is
+equivalent to checking \(G_{p,q}^{[n]}(u)\ge1\) at all positive tuples
+with \(G_{r,s}^{[n]}(u)=1\) and
+\(\chi'_{p,q}(u_j)+\rho\,\chi'_{r,s}(u_j)=0\) for every \(j\) and one
+common \(\rho\in\mathbb R\). The characteristic functions are
+\(\chi_{a,b}(z)=(z^a-z^b)/(a-b)\) for \(a\ne b\) and
+\(\chi_{a,a}(z)=z^a\log z\).
+Under the ratio hypothesis every positive tuple can be scaled into
+\(I^n\): choose \(a,b\in I\) with \(a/b<\min_j u_j/\max_j u_j\)
+and scale the minimum to \(a\). By homogeneity, comparison on \(I^n\)
+is therefore equivalent to comparison on the positive half-line.
+
+In the family \(G_{p,0}\le G_{1,1}\), \(p\ge1\), the constrained
+formulation of \cite[Thm.~6]{gp} normalizes \(H_p(u)=1\), giving
+\(\sum_j u_j^p=n\),
+and the required comparison becomes \(\sum_j u_j\log u_j\ge0\).
+For \(p\ge1\) its minimum on the nonnegative constraint surface is
+attained in the interior. Indeed, set \(v_j=u_j^p\); the objective is
+\(\sum_j\phi(v_j)\), with \(\phi(v)=v^{1/p}\log(v)/p\) and \(\phi(0)=0\).
+Transferring \(\varepsilon\) from a positive \(v_j\) to a zero
+coordinate changes it by \(\phi(\varepsilon)+O(\varepsilon)\),
+which is negative because \(\phi(\varepsilon)/\varepsilon\to-\infty\).
+Compactness and Lagrange multipliers therefore make it sufficient to
+check positive tuples satisfying
+\[
+ \sum_j u_j^p=n,\qquad 1+\log u_j=\lambda u_j^{p-1}\quad(1\le j\le n)
+\]
+for some \(\lambda\in\mathbb R\).
+Thus the stationary test is sufficient for this family on the
+positive half-line and hence on the intervals under consideration.
+
+\begin{remark}[Failure of the general stationary test]
+The online formalization record \cite{stationaryRecord} shows that
+\(G_{1,0}\le G_{2,-1}\) passes the test on the positive half-line
+and fails the comparison for every \(n\ge3\). For example, at
+\((1/2,1,1)\) the means satisfy
+\(G_{1,0}=5/6\) and \(G_{2,-1}^3=9/16<125/216=(5/6)^3\).
+In the record's argument, normalization gives \(\sum_j u_j=n\),
+so the comparison asks whether \(\sum_j(u_j^2-u_j^{-1})\ge0\).
+The multiplier equations force \(2u_j+u_j^{-2}\) to be constant.
+This function decreases on
+\((0,1)\) and increases on \((1,\infty)\), so a nonconstant normalized
+tuple has two levels \(\alpha<1<\beta\). Equating the values at
+\(\alpha,\beta\) gives \(S=2P^2\), where \(S=\alpha+\beta\) and
+\(P=\alpha\beta\). Since \(u_j^2=Su_j-P\) and
+\(u_j^{-1}=(S-u_j)/P\), averaging gives
+\[
+ \frac1n\sum_j u_j^2=S-P,\qquad
+ \frac1n\sum_j u_j^{-1}=\frac{S-1}{P}.
+\]
+Now \((1-\alpha)(\beta-1)=S-P-1=(P-1)(2P+1)>0\), so \(P>1\) and
+\[
+ \frac1n\sum_j(u_j^2-u_j^{-1})
+ =\frac{(P-1)(1-\alpha)(\beta-1)}{P}>0.
+\]
+This proves the required comparison at nonconstant stationary
+tuples, and the constant normalized tuple gives equality.
+In the Shannon-mean comparison the normalized objective extends
+continuously to the compact constraint surface and a transfer
+excludes boundary minima. Here taking \(u_1=\varepsilon\) and
+\(u_2=\cdots=u_n=(n-\varepsilon)/(n-1)\) sends the objective to
+\(-\infty\) as \(\varepsilon\downarrow0\) through the term
+\(-u_1^{-1}\). This yields a violation in every dimension \(n\ge3\).
+\end{remark}

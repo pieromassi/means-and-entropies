@@ -1,0 +1,153 @@
+\section{Background}\label{sec:background}
+
+The definitions and results used below come from the companion manuscript,
+\cite{shannon-mean}. The scalar inequality and its proof are reproduced
+here for the bounded-density application.
+
+For a positive vector \(x=(x_1,\ldots,x_n)\), write
+\[
+ S_r(x)=\sum_j x_j^r,\qquad \LS_r(x)=\sum_j x_j^r\log x_j.
+\]
+The power mean and the mean we call the \emph{Shannon mean} are
+\[
+ H_p(x)=(S_p(x)/n)^{1/p}\quad(p\ne0),\qquad
+ H_0(x)=\Bigl(\prod_j x_j\Bigr)^{1/n},\qquad
+ \Sh(x)=\exp\bigl(\LS_1(x)/S_1(x)\bigr).
+\]
+All logarithms are natural. Both means are symmetric and homogeneous of
+degree one. In the geometric mean defining \(\Sh\), each observation has
+weight \(x_j/S_1(x)\).
+
+Let \(\mathcal A_n\) consist of those \(p\ge1\) for which
+\(H_p(x)\le\Sh(x)\) for every positive \(n\)-vector, and put
+\(p_n=\sup\mathcal A_n\).
+
+\begin{theorem}[Dimension dependence]\label{thm:main}
+For \(n\ge2\), \(\mathcal A_n=[1,p_n]\). One has
+\[
+ p_2=2,\qquad 1<p_{n+1}<p_n\quad(n\ge2),\qquad
+ \lim_{n\to\infty}p_n=1 .
+\]
+For every \(n\ge3\), some positive nonconstant vector attains
+\(H_{p_n}(x)=\Sh(x)\).
+\end{theorem}
+
+\begin{theorem}[Binary quadratic bound]\label{thm:binary}
+For \(n=2\), \(H_2(x)\le\Sh(x)\), with equality exactly when \(x_1=x_2\).
+\end{theorem}
+
+\begin{theorem}\label{thm:bounds}
+As $n\to\infty$,
+\begin{equation}\label{eq:asymptotic}
+    p_n-1=\frac{\log\log n}{\log n}
+           +O\!\left(\frac{(\log\log n)^2}{(\log n)^2}\right).
+\end{equation}
+In particular, $p_n-1\sim(\log\log n)/\log n$.
+\end{theorem}
+
+For \(n\ge 3\) and \(A>1\), write
+\[
+  w_A=\frac{\log(1+(A-1)/n)}{\log A},
+  \qquad
+  x_A=\frac{(n-1)w_A}{1-w_A},
+  \qquad
+  P_n(A)=\frac{\log A}{\log x_A}.
+\]
+
+\begin{theorem}\label{thm:scalar}
+For every \(n\ge 3\),
+\[
+  p_n=\min_{A>1}P_n(A).
+\]
+Up to scaling and permutation, the nonconstant positive equality
+vectors at \(p_n\) are precisely the vectors
+\((x_A,1,\ldots,1)\) for which \(A\) attains this minimum.
+\end{theorem}
+
+Write \(L=\log n\).
+
+\begin{proposition}\label{prop:lower}
+For each $n\ge2$ there is a unique $b_n\in(1,2)$ satisfying
+\begin{equation}\label{eq:lower-root}
+    n^{b_n-1}=b_n L+1/n.
+\end{equation}
+Every $p\in[1,b_n]$ satisfies $H_p(x)\le\Sh(x)$ for every positive
+vector $x$ of dimension $n$. In particular, $b_n\le p_n$.
+\end{proposition}
+
+\begin{lemma}\label{lem:majorant}
+Let $\alpha>1$ and $1<p<2$, and suppose that
+\[
+    \alpha^p \le 1+p\alpha\log\alpha.
+\]
+Then, with the convention $0\log 0=0$,
+\[
+    x^p \le 1+px\log x
+    \qquad \text{for every } x\in[0,\alpha].
+\]
+\end{lemma}
+
+\begin{proof}
+Define $f(x)=1+px\log x-x^p$ for $x\ge 0$. For $x>0$, we have
+\[
+    f'(x)
+    =p\bigl(1+\log x-x^{p-1}\bigr)
+    =p\,g(\log x),
+    \qquad
+    g(u)=1+u-e^{(p-1)u}.
+\]
+
+First, let $0<x<1$ and set $u=\log x<0$. Since $0<p-1<1$,
+\[
+    e^{(p-1)u}\ge 1+(p-1)u>1+u.
+\]
+Thus $g(u)<0$, so $f'(x)<0$ on $(0,1)$. By continuity at the
+endpoints, $f$ attains its minimum on $[0,1]$ at $x=1$, where
+$f(1)=0$.
+
+Now consider $x\ge 1$, so that $u=\log x\ge 0$. Differentiating
+$g$, we obtain
+\[
+    g'(u)=1-(p-1)e^{(p-1)u},
+    \qquad
+    g''(u)=-(p-1)^2e^{(p-1)u}<0.
+\]
+Hence $g'$ is strictly decreasing. Since $g'(0)=2-p>0$ and
+$g'(u)\to-\infty$ as $u\to\infty$, there is a unique $u_0>0$
+such that $g'(u_0)=0$. Thus $g$ increases strictly on $[0,u_0]$
+and decreases strictly on $[u_0,\infty)$. In particular,
+$g(u_0)>g(0)=0$. Since $g(u)\to-\infty$ as $u\to\infty$,
+there is a unique $u_*>u_0$ such that $g(u_*)=0$.
+
+It follows that $g(u)>0$ for $0<u<u_*$ and $g(u)<0$ for $u>u_*$.
+Since $f'(x)=p\,g(\log x)$, the function $f$ increases on
+$[1,e^{u_*}]$ and decreases on $[e^{u_*},\infty)$.
+
+If $\alpha\le e^{u_*}$, then $f$ is increasing on $[1,\alpha]$,
+and hence $f(x)\ge f(1)=0$ throughout that interval.
+
+If $\alpha>e^{u_*}$, then $f$ attains its minimum on $[1,e^{u_*}]$
+at $1$ and its minimum on $[e^{u_*},\alpha]$ at $\alpha$. Therefore
+\[
+    \min_{x\in[1,\alpha]} f(x)
+    =\min\{f(1),f(\alpha)\}
+    =0,
+\]
+because $f(1)=0$ and $f(\alpha)\ge 0$ by hypothesis.
+
+Combining this with the estimate on $[0,1]$ gives $f(x)\ge 0$
+for every $x\in[0,\alpha]$.
+\end{proof}
+
+Let \(B=S_1(x)\), \(q_j=x_j/B\), and \(u=(1/n,\ldots,1/n)\).
+For a probability vector \(q\) write
+\[
+ \ent(q)=-\sum_jq_j\log q_j,\qquad
+ \ent_p(q)=\frac{1}{1-p}\log\sum_j q_j^p\quad(p>0,\ p\ne1).
+\]
+
+The comparison \(H_p(x)\le\Sh(x)\) gives the entropy inequality
+\begin{equation}\label{eq:entropyline}
+ \ent(q)\le\frac{\log n}{p}+\frac{p-1}{p}\ent_p(q)
+ \qquad(1<p\le p_n).
+\end{equation}

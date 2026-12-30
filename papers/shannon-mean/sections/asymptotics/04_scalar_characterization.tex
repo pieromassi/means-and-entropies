@@ -1,0 +1,166 @@
+\subsection{Exact characterization by one variable}\label{sec:exact-reduction}
+
+For \(n\ge 3\) and \(A>1\), write
+\[
+  w_A=\frac{\log(1+(A-1)/n)}{\log A},
+  \qquad
+  x_A=\frac{(n-1)w_A}{1-w_A},
+  \qquad
+  P_n(A)=\frac{\log A}{\log x_A}.
+\]
+Lemma~\ref{lem:equality-upper-bound} gives \(1<x_A<A\) and
+\(p_n\le P_n(A)\) for every \(A>1\). The choice
+\(A=1+n/\log n\) gives the upper bound \(c_n\) of
+Theorem~\ref{thm:upper-sequence}. Optimizing the same
+construction gives the sharp exponent.
+
+\begin{theorem}\label{thm:scalar}
+For every \(n\ge 3\),
+\[
+  p_n=\min_{A>1}P_n(A).
+\]
+Up to scaling and permutation, the nonconstant positive equality
+vectors at \(p_n\) are precisely the vectors
+\((x_A,1,\ldots,1)\) for which \(A\) attains this minimum.
+\end{theorem}
+
+\begin{proof}
+Put \(p=p_n\). By Lemma~\ref{lem:interior}, there exists a nonconstant positive
+equality vector. Take any such vector \(y\) and normalize it by
+\(\sum_{j=1}^n y_j=n\). Since $p_n$ is admissible, $y$ minimizes
+$F_{n,p}$ globally on $K_n$ with value zero. At this interior point,
+put $S=S_p(y)$. The multiplier equation for the sum constraint is
+\[
+  \frac{\partial F_{n,p}}{\partial y_j}
+  =\frac{1+\log y_j}{n}-\frac{y_j^{p-1}}{S}=\lambda.
+\]
+Thus all coordinates solve $h(y_j)=n\lambda$, where, with $S$
+fixed at the minimizing vector,
+\[
+  h(s)=1+\log s-\frac nS s^{p-1},\qquad
+  h'(s)=\frac1s\left(1-\frac{n(p-1)}S s^{p-1}\right).
+\]
+As \(p>1\), the derivative changes sign exactly once, from positive
+to negative. Thus the coordinates take at most two values.
+Nonconstancy gives exactly two, say \(a<b\), with \(h'(b)<0\).
+
+If two coordinates were equal to \(b\), vary them to
+\(b+\varepsilon\) and \(b-\varepsilon\), keeping the others fixed.
+Along this variation the first derivative of \(\sum_j y_j^p\)
+vanishes at \(\varepsilon=0\). Hence the second derivative of the gap
+there is
+\[
+  \frac{2}{nb}-\frac{2(p-1)b^{p-2}}S
+  =\frac2n h'(b)<0,
+\]
+contradicting minimality. Exactly one coordinate therefore equals
+\(b\). Dividing by \(a\) and permuting gives \((x,1,\ldots,1)\)
+with \(x=b/a>1\).
+
+With $A=x^p$, the equality construction in
+Lemma~\ref{lem:equality-upper-bound} forces $x=x_A$ and
+$p_n=P_n(A)$. Since \(p_n\le P_n(B)\) for
+every \(B>1\), this \(A\) attains the minimum. Conversely, if \(A\)
+attains the minimum, Lemma~\ref{lem:equality-upper-bound} gives
+equality on \((x_A,1,\ldots,1)\) at \(P_n(A)=p_n\).
+\end{proof}
+
+The minimum in Theorem~\ref{thm:scalar} exists. To prove uniqueness,
+we use the logarithm $t$ of the exceptional coordinate in place of
+its $p$th power $A$. Denote the gap on $(e^t,1,\ldots,1)$ by
+\begin{equation}\label{eq:gap}
+  F_n(t,p)
+  =\frac{e^t}{n-1+e^t}\,t
+   -\frac1p\log\!\left(\frac{n-1+e^{pt}}n\right).
+\end{equation}
+For fixed \(t>0\), the power mean increases strictly and continuously
+from \(H_1<\Sh\) to \(e^t>\Sh\) as
+\(p\) increases from \(1\) to infinity. For each \(t>0\), denote by
+\(\rho_n(t)>1\) the unique root of \(F_n(t,p)=0\) in the variable \(p\).
+The substitution \(A=e^{pt}\) used above parametrizes this entire
+equality curve explicitly as
+\[
+  (t,p)=\bigl(\log x_A,P_n(A)\bigr),\qquad A>1.
+\]
+Here $u=pt=\log A$.
+
+\begin{proposition}[Uniqueness of the equality profile]
+\label{prop:unique-profile}
+For $n\ge3$ the function $u\mapsto P_n(e^u)$ has exactly one
+stationary point on $(0,\infty)$. It decreases strictly before
+that point and increases strictly afterwards. Consequently the
+nonconstant equality vector at $p_n$ is unique up to scaling
+and permutation.
+\end{proposition}
+
+\begin{proof}
+Write $m=n-1$, $\omega_n(t)=e^t/(m+e^t)$ and $d=p-1>0$.
+On the equality curve the exceptional mass is $\omega_n(t)=w_A$.
+We look for $t>0$ and $p>1$ such that the gap in
+\eqref{eq:gap} satisfies $F_n(t,p)=\partial_t F_n(t,p)=0$.
+Differentiating at fixed $p$ gives
+\[
+ \partial_t F_n(t,p)
+ = \omega_n(t)(1-\omega_n(t))\left(t-
+       \frac{1}{\omega_n(t)+(e^{dt}-1)^{-1}}\right).
+\]
+Its sign is that of $\omega_n(t)-B_d(t)$, where
+\[
+ B_d(t)=\frac1t-\frac1{e^{dt}-1},\qquad
+ t^2 B_d'(t)=\frac1d\left(\frac{dt/2}{\sinh(dt/2)}\right)^2-1 .
+\]
+The right-hand side is strictly decreasing, since
+$z/\sinh z$ decreases strictly for $z>0$ by $\tanh z<z$.
+At zero, $B_d(t)=(1-1/d)/t+1/2+O(t)$.
+For $d\ge1$, $B_d$ decreases from $1/2$ if $d=1$ and
+from $+\infty$ if $d>1$, in either case to zero.
+As $\omega_n(0)=1/n<1/2$, the gap first decreases from zero and
+then increases. Its only stationary value for $t>0$ is negative.
+
+Now let $0<d<1$. Then $B_d(t)\to-\infty$ as $t\downarrow0$
+and $B_d(t)<B_1(t)<1/2$ for all $t>0$. Thus \(\omega_n-B_d\) is positive near zero and for \(t\ge\log m\). On $(0,\log m)$,
+$\omega_n$ is strictly increasing and strictly convex since
+$\omega_n''(t)=\omega_n(t)(1-\omega_n(t))(1-2\omega_n(t))>0$. While $B_d'>0$,
+the formula for $t^2B_d'$ shows that $B_d'$ decreases strictly.
+Hence $\omega_n-B_d$ is strictly convex on that initial portion, and
+strictly increasing wherever $B_d'\le0$. These properties make its negative set an interval, with at most
+two zeros. If a zero occurs at a minimum without a change of sign,
+it is the only zero.
+
+With no zero or a single tangential zero, the gap increases strictly
+from $F_n(0,p)=0$ and is positive for $t>0$. With two zeros, strict
+convexity on the initial portion and strict increase thereafter give
+the sign pattern $+,-,+$ for $\partial_t F_n$ on the three intervening
+intervals. The first stationary point is a strict local maximum with
+positive value, and the second is a strict local minimum. If the
+minimum has value zero, the gap is nonnegative on the whole half-line
+and vanishes at exactly one positive $t$. Such a $p$ must equal $p_n$.
+Indeed, equality
+implies $p\ge p_n$ by Theorem~\ref{thm:scalar}, while
+$p>p_n$ would give a negative gap at the nonconstant equality
+profile for $p_n$ by strict power-mean monotonicity.
+
+Finally put $P(u)=P_n(e^u)$ and $t(u)=u/P(u)$. At a stationary
+point of $P$ we have $t'(u)=1/P(u)>0$. Differentiating
+$F_n(t(u),P(u))=0$ therefore gives $\partial_tF_n=0$ there.
+The preceding argument determines both $p$ and $t$ uniquely,
+hence also $u=pt$. The interior minimum exists by
+Theorem~\ref{thm:scalar}. Since $P$ is smooth and has no other
+stationary point, its continuous derivative has constant sign on each
+side, necessarily negative on the left and positive on the right
+by minimality.
+\end{proof}
+
+\begin{remark}[A softmax interpretation]
+For scores $z_j\in\mathbb R$ and $\beta>0$, put
+\[
+  B_\beta(z)=\frac{\sum_j z_j e^{\beta z_j}}{\sum_j e^{\beta z_j}},
+  \qquad M_\beta(z)=\frac1\beta\log\left(\frac1n\sum_j e^{\beta z_j}\right).
+\]
+With $x_j=e^{\beta z_j}$ one has
+$\log\Sh(x)=\beta B_\beta(z)$ and
+$\log H_p(x)=\beta M_{p\beta}(z)$. Consequently $p_n$ is the
+largest multiplier $p$ for which $M_{p\beta}(z)\leq B_\beta(z)$
+for every score vector of length $n$. The comparison at equal
+temperatures is known \cite[Appendix B, Lemma~5, Eq.~(20)]{KUD}.
+\end{remark}

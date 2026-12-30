@@ -1,0 +1,18 @@
+{
+  "latex-workshop.latex.outDir": "%DIR%/build",
+  "latex-workshop.latex.build.fromFolder": ".",
+  "latex-workshop.latex.recipe.default": "latexmk",
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "latexmk",
+      "tools": ["build-paper"]
+    }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "build-paper",
+      "command": "perl",
+      "args": ["papers/build-paper.pl", "%DOC_EXT%"]
+    }
+  ]
+}

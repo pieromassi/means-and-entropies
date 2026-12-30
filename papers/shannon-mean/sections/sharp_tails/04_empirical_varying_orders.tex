@@ -1,0 +1,183 @@
+\subsection{Empirical power means of varying order}
+\label{sec:empirical-varying-orders}
+
+We return to the empirical setting of Section~\ref{sec:empirical-tail-bounds}.
+The logarithmic moment assumption guarantees almost-sure convergence
+of the empirical Shannon mean, although it may fail to guarantee the
+existence of any moment of order greater than one. Since both sharp
+exponents $p_n$ and $q_n$ approach one, it is natural to ask whether
+their associated empirical power means nevertheless converge to the
+arithmetic mean. More generally, we characterize all deterministic
+sequences of orders for which this conclusion holds universally.
+
+The usual strong law applied to a fixed higher moment does not
+directly address this question: the functions $y\mapsto y^{r_n}$
+vary with the sample size, and $\mathbb E Y^{r_n}$ may be infinite
+whenever $r_n>1$.
+
+\begin{theorem}[Universal convergence of empirical power means]
+\label{thm:varying-order-slln}
+Let \(r_n\ge1\) be a deterministic sequence of finite orders. Consider
+the class of nonnegative \(Y\) with \(0<\mu=\mathbb E Y<\infty\)
+and \(\mathbb E[Y\log^+Y]<\infty\), sampled by independent copies
+\(Y_1,Y_2,\ldots\). The following conditions are equivalent:
+\begin{enumerate}
+  \item[\rm (i)] $n^{r_n-1}=O(\log n)$;
+  \item[\rm (ii)] $H_{r_n}(Y_1,\ldots,Y_n)\to\mu$ almost surely for every such law;
+  \item[\rm (iii)] the same convergence holds in probability for every such law.
+\end{enumerate}
+In particular, $r_n=p_n$ and $r_n=q_n$ satisfy these conditions.
+\end{theorem}
+
+\begin{proof}
+\emph{Sufficiency.}
+Assume (i) and write $d_n=r_n-1$. Then $d_n\to0$.
+By the strong law, for any fixed $C>\mu$ we have almost surely
+\[
+  \max_{i\leq n}Y_i\leq \sum_{i=1}^nY_i\leq Cn
+\]
+for all sufficiently large $n$. For $e\leq y\leq Cn$,
+\[
+  \frac{d}{dy}\left(\frac{y^{d_n}}{\log y}\right)
+  =\frac{y^{d_n-1}(d_n\log y-1)}{(\log y)^2}.
+\]
+Any interior critical point is a minimum (and for $d_n=0$
+the function is decreasing), so the maximum is attained at an
+endpoint. At $e$ the ratio is $e^{d_n}\to1$. At $Cn$ it is
+\[
+  \frac{C^{d_n}n^{d_n}}{\log(Cn)},
+\]
+which stays bounded by (i) and $d_n\to0$. Consequently, for
+some fixed $K$ and all sufficiently large $n$,
+\[
+  y^{r_n}\leq K y\log y,\qquad e\leq y\leq Cn.
+\]
+This is where the upper bound on the growth of the orders permits
+the use of the assumed logarithmic moment.
+
+For each integer $M\geq3$, the functions $y^{r_n}$ converge
+uniformly to $y$ on $[0,M]$. On a common event of probability one,
+apply the strong law both to $Y_i$ and to
+$Y_i\log Y_i\,\one_{\{Y_i>M\}}$ for every such $M$.
+On this event, the uniform convergence on $[0,M]$ and the
+preceding bound on all sample values above $M$ give
+\[
+  \limsup_{n\to\infty}
+  \left|\frac1n\sum_{i=1}^n(Y_i^{r_n}-Y_i)\right|
+  \leq (K+1)\mathbb E[Y\log Y\,\one_{\{Y>M\}}].
+\]
+Letting $M\to\infty$ makes the right-hand side tend to zero.
+Thus the empirical $r_n$-moment tends almost surely to $\mu$.
+Since $1/r_n\to1$ and $\mu>0$, taking the $r_n$th root
+proves (ii), which implies (iii).
+
+\emph{Necessity.}
+Suppose that (i) fails. We first claim that
+\[
+  \frac{n^{1-1/r_n}}{\log n}
+\]
+is unbounded. Otherwise, setting $h_n=1-1/r_n$ would give
+$0\leq h_n\leq(\log\log n+O(1))/\log n$, hence $h_n\to0$
+and
+\[
+  (r_n-1)\log n
+  =\frac{h_n}{1-h_n}\log n
+  =h_n\log n+O(h_n^2\log n)
+  \leq\log\log n+O(1),
+\]
+contradicting the failure of (i).
+
+We seek a single distribution having rare observations that,
+at selected sample sizes $n_j$, occur at least once with a
+probability bounded away from zero and individually contribute
+enough to keep the corresponding empirical power mean away
+from its population mean. An atom at
+\[
+  a_j=\exp\bigl((\log n_j)/r_{n_j}\bigr)
+\]
+with mass \(1/n_j\) makes a single occurrence contribute
+$a_j^{r_{n_j}}/n_j=1$ to the empirical moment. The unbounded
+ratio just established allows these atoms to have a summable
+logarithmic moment.
+
+Indeed, choose increasing integers $n_j\geq3$ so that
+\[
+  \sum_{j=1}^\infty\frac{a_j\log n_j}{n_j}<\frac12.
+\]
+This is possible since the summand equals
+$\log n_j/n_j^{1-1/r_{n_j}}$, which can be made arbitrarily
+small along a subsequence (for instance, smaller than
+$2^{-j-2}$). Assign mass $1/n_j$ to $a_j$ for each $j$ and
+the remaining mass to zero, combining coincident atoms.
+The law is chosen once for the whole subsequence. Only the sample size varies.
+Since $1\leq a_j\leq n_j$ and $\log n_j>1$, the masses
+sum to less than $1/2$, and the resulting law satisfies
+\[
+  0<\mu=\sum_j\frac{a_j}{n_j}<\frac12,
+  \qquad
+  \mathbb E[Y\log^+Y]
+  =\sum_j\frac{a_j\log a_j}{n_j}<\infty.
+\]
+Nevertheless,
+\[
+  P\!\left(
+    H_{r_{n_j}}(Y_1,\ldots,Y_{n_j})\geq1
+  \right)
+  \geq 1-(1-1/n_j)^{n_j}\longrightarrow 1-e^{-1}.
+\]
+Indeed, at least one observation equal to $a_j$ suffices for
+this event, and its individual sampling probability is at least
+$1/n_j$. Since $\mu<1/2$, convergence in probability to $\mu$
+fails. This proves (iii)$\Rightarrow$(i).
+
+Finally, the precise asymptotic expansions in
+Theorems~\ref{thm:bounds} and~\ref{thm:count-order}
+give
+\[
+   n^{p_n-1}\sim\log n,\qquad
+   n^{q_n-1}\sim e\log n,
+\]
+so both sequences satisfy (i).
+\end{proof}
+
+\begin{example}[A law without higher moments]
+Let $Y$ have density
+\[
+  f(y)=\frac{C}{y^2(\log y)^3}\,\one_{[e,\infty)}(y),
+\]
+where $C>0$ normalizes the integral. The first and logarithmic
+moments are finite, since their tail integrals are proportional
+to $\int_e^\infty (y(\log y)^3)^{-1}\,dy$ and
+$\int_e^\infty (y(\log y)^2)^{-1}\,dy$, respectively.
+For each \(\delta>0\), substituting \(u=\log y\) gives
+\[
+  \mathbb E[Y^{1+\delta}]
+    = C\int_1^\infty \frac{e^{\delta u}}{u^3}\,du=\infty .
+\]
+Theorem~\ref{thm:varying-order-slln} nevertheless yields almost-sure
+convergence of both $H_{p_n}(Y_1,\ldots,Y_n)$ and
+$H_{q_n}(Y_1,\ldots,Y_n)$ to $\mu$. At the same time,
+$s_n\to s=\Sh(Y)>\mu$ almost surely, by the strong
+law and strict Jensen inequality for $z\log z$ applied to
+$Z=Y/\mu$.
+
+\end{example}
+For $r_n=1+c\,\log\log n/\log n$, with $c\geq0$ and $n\geq3$,
+we have $n^{r_n-1}=(\log n)^c$. Thus universal convergence
+in Theorem~\ref{thm:varying-order-slln} holds precisely when
+$c\leq1$. More generally, for orders $r_n\geq1$ of the form
+\[
+  r_n=1+\frac{\log\log n+\eta_n}{\log n},
+\]
+the criterion is equivalent to eventual boundedness above of
+$\eta_n$, since $n^{r_n-1}=e^{\eta_n}\log n$. The asymptotic
+expansions for $p_n$ and $q_n$ give
+\[
+  (p_n-1)\log n-\log\log n\longrightarrow0,
+  \qquad
+  (q_n-1)\log n-\log\log n\longrightarrow1.
+\]
+For bounded $Y$, uniform convergence on the support and the strong
+law suffice for every sequence $r_n\ge1$ tending to one.
+Requiring convergence for every law in Theorem~\ref{thm:varying-order-slln}
+is what makes the bound $n^{r_n-1}=O(\log n)$ necessary.

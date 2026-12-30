@@ -1,0 +1,146 @@
+\subsection{Empirical and population tail bounds}\label{sec:empirical-tail-bounds}
+
+The sharp power-mean comparison controls an entire moment. A weaker
+requirement is to control the proportion of observations at or above a
+threshold. Given a nonnegative, nonzero vector $y\in[0,\infty)^n$ with
+$n\geq2$, write
+\[
+  s_y=\Sh(y),\qquad
+  K_y(t)=\#\{i\in\{1,\ldots,n\}:y_i\geq t\},\qquad
+  \widehat P_y(t)=\frac{K_y(t)}{n}.
+\]
+Proposition~\ref{prop:range} extends the sharp comparison
+\(H_{p_n}(y)\le\Sh(y)\) to this domain by continuity.
+Applying Markov's inequality to the empirical probability law and then using
+the sharp mean comparison gives
+\begin{equation}\label{eq:empirical-power-tail}
+  \widehat P_y(t)\leq
+  \left(\frac{H_p(y)}{t}\right)^p
+  \leq\left(\frac{s_y}{t}\right)^p,
+  \qquad 1\leq p\leq p_n,\quad t>0.
+\end{equation}
+For $t>s_y$, the last bound is strongest at $p=p_n$. This does not improve
+the Markov bound obtained from the actual $p$th moment if that moment is
+already known. Its advantage is that it uses only the Shannon mean and the
+number of observations. Furthermore, it need not improve the ordinary bound
+using the arithmetic mean at every threshold.
+
+To distinguish empirical and population quantities, let $Y_1,Y_2,\ldots$ be
+independent copies of a nonnegative random variable $Y$ satisfying the
+integrability assumptions of Section~\ref{sec:weighted-extension}. Write
+\(s=\Sh(Y)\) for the population quantity. For the sample, set
+$\widehat P_n(t)=\widehat P_{(Y_1,\ldots,Y_n)}(t)$ and
+\(s_n=\Sh(Y_1,\ldots,Y_n)\) when the sum is positive and \(s_n=0\)
+for an all-zero sample. Inequalities involving \(t/s_n\) are used
+only when the sum is positive. The strong law of large numbers
+gives almost surely
+\[
+  \frac1n\sum_{i=1}^nY_i\longrightarrow\mu,
+  \qquad
+  \frac1n\sum_{i=1}^nY_i\log Y_i
+       \longrightarrow\mathbb E[Y\log Y].
+\]
+Here the negative part of $y\log y$ is bounded, so the assumed positive
+logarithmic moment guarantees integrability. Since $\mu>0$, the denominator
+is eventually positive and hence $s_n\to s$ almost surely. For each fixed
+$t>0$, the same law applied to the indicator $\mathbf 1_{\{Y\geq t\}}$
+yields $\widehat P_n(t)\to P(Y\geq t)$ almost surely. This includes
+distributions with atoms at the threshold.
+
+Since $p_n\to1$, taking limits in \eqref{eq:empirical-power-tail} at $p=p_n$ yields only
+\[
+  P(Y\geq t)\leq \frac{s}{t}.
+\]
+Indeed, $s=\mu\exp(D(Q\Vert P))\geq\mu$, so the ordinary first-moment Markov
+inequality can be stronger. For any fixed $p>1$, consider the
+probability-space analogue of Proposition~\ref{prop:limit}.
+On $[0,1]$ with Lebesgue probability measure let $Y_N=N^\alpha$
+on a set of measure $1/N$ and $Y_N=1$ elsewhere, where $1/p<\alpha<1$. Then
+\[
+  \mathbb E Y_N=1+\frac{N^\alpha-1}{N}\to1,
+  \qquad \mathbb E[Y_N\log Y_N]=\alpha N^{\alpha-1}\log N\to0,
+\]
+whereas $\mathbb E Y_N^p\to\infty$. Thus $\Sh(Y_N)\to1$ while
+$H_p(Y_N)\to\infty$. The reference space is nonatomic, even though each
+$Y_N$ has a two-point law. Hence no fixed $p>1$ works universally.
+The logarithmic moment itself gives a sharper population tail bound.
+
+\begin{proposition}[Sharp tail bound at fixed Shannon mean]
+\label{prop:sharp-population-tail}
+Given \(s=\Sh(Y)>0\), the following bound is sharp over all laws
+with this Shannon mean.
+For \(t>s>0\), write \(r=t/s\). Then
+\begin{equation}\label{eq:tail}
+ P(Y\ge t)\le B(r):=\frac1{1+er\log r}.
+\end{equation}
+For \(0<t\leq s\), the sharp upper bound is \(1\).
+\end{proposition}
+\begin{proof}
+Indeed, \(V=Y/s\) satisfies \(\mathbb E[V\log V]=0\).
+The function \(h(z)=z\log z\) has minimum \(-1/e\) at \(1/e\)
+and is increasing for \(z\ge1\), so
+\[
+ \mathbf 1_{\{V\ge r\}}\le\frac{h(V)+1/e}{r\log r+1/e}.
+\]
+Taking expectations gives Markov's bound for $h(V)+1/e$. Equality holds by assigning mass
+\(B(r)\) to \(t\) and the remaining mass to \(s/e\), which balances
+the logarithmic moment. For \(0<t\le s\), the upper bound is \(1\),
+attained by \(Y=s\).
+The maximizing law can depend on \(t\).
+\end{proof}
+
+For $r>1$ one has $r\log r>r-1$, and hence
+\[
+  B(r)=\frac{1}{1+er\log r}<\frac1r.
+\]
+Moreover, $B(r)\sim (er\log r)^{-1}$ as $r\to\infty$.
+Thus the logarithmic moment yields a strict improvement, with an
+additional logarithmic decay factor, over the population bound
+$s/t$ obtained by passing to the limit in~\eqref{eq:empirical-power-tail}.
+The ordinary arithmetic-mean bound \(\mu/t\) may still be smaller for
+some thresholds.
+
+\begin{corollary}[Exact finite-sample count]\label{cor:exact-count}
+Given \(s>0\),
+the largest possible exceedance count with that Shannon mean is
+\begin{equation}\label{eq:exact-count}
+  \max_{\Sh(y)=s}K_y(t)=\lfloor nB(t/s)\rfloor,\qquad t>s,
+\end{equation}
+where the maximum is over nonnegative \(n\)-vectors.
+\end{corollary}
+\begin{proof}
+The bound follows from Proposition~\ref{prop:sharp-population-tail}
+applied to the empirical law. To attain it, put \(k=\lfloor nB(t/s)\rfloor\).
+For \(k=0\) take the constant vector \(s\one\). Otherwise set \(n-k\)
+entries to \(s/e\) and \(k\) entries to \(s u\), where \(u\geq1\)
+uniquely solves \(u\log u=(n-k)/(ek)\). Since \(k\leq nB(t/s)\),
+we have \(u\geq t/s\), and the vanishing logarithmic moment at
+scale \(s\) gives the prescribed Shannon mean.
+\end{proof}
+
+The floor is essential for the exact count. At a fixed ratio \(t/s\),
+the optimal empirical probability differs from \(B(t/s)\) by less
+than \(1/n\). This limit compares optima over finite populations whose
+values may vary with \(n\). The almost-sure limit above concerns
+samples from one fixed law.
+
+\begin{example}[Absolute errors]
+Suppose that a numerical method is assessed using nonnegative absolute
+errors. If $100$ test errors $y_i$ have Shannon mean $s_y>0$, the exact
+finite-sample bound at tolerance $10s_y$ gives
+\[
+  \#\{i:y_i\geq 10s_y\}
+  \leq \left\lfloor\frac{100}{1+10e\log 10}\right\rfloor=1.
+\]
+If instead the error is a nonnegative random variable under a probability
+law for the input and its population Shannon mean $s$ is known, the same
+inequality gives
+\[
+  P(Y\geq 10s)\leq\frac{1}{1+10e\log 10}\simeq 0.0157.
+\]
+The first statement is a deterministic guarantee about a fixed test set; the
+second is a population guarantee. The empirical Shannon mean alone cannot be
+substituted for an unknown population Shannon mean to obtain a finite-sample
+confidence guarantee. Under the integrability and sampling assumptions above
+it is, however, a consistent estimator of that quantity.
+\end{example}

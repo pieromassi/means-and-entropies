@@ -1,0 +1,34 @@
+\paragraph{Population limit.}
+Let the sample be i.i.d. copies of \(Y=|X-a|\) with a fixed center \(a\)
+and assume \(0<\mu=\mathbb EY<\infty\) and
+\(\mathbb E[Y\log^+Y]<\infty\). The negative part of \(y\log y\)
+is bounded, so the strong law yields
+\[
+ s_n\ \longrightarrow\ s=\exp\!\left(\frac{\mathbb E[Y\log Y]}\mu\right)
+   =\exp(\mathbb E_Q\log Y)=\mu\exp D(Q\|P)\qquad\text{a.s.},\qquad
+ \frac{dQ}{dP}=\frac Y\mu.
+\]
+Here \(P\) is the sampling law and \(Q\) its size-biased law
+\cite{arratia}. The logarithm of \(s/\mu\) is the population Theil
+index, well defined for discrete, continuous, and mixed laws under
+these assumptions. Jensen gives \(s\ge\mu\) and \(p_n\downarrow1\)
+gives \((s_n/t)^{p_n}\to s/t\) almost surely. If
+\(\mathbb EY^{1+\delta}<\infty\) for some \(\delta>0\), then also
+\(H_{p_n}\to\mu\) almost surely by squeezing between \(H_1\) and
+\(H_{1+\epsilon}\) for each fixed \(0<\epsilon\le\delta\) once
+\(n\) is large, applying the strong law, then sending \(\epsilon\downarrow0\)
+using dominated convergence. A countable sequence of \(\epsilon\)'s
+suffices. If \(\mathbb E[Y\log^+Y]=\infty\) and \(\mu\) is finite,
+apply the strong law to integer truncations of the positive part.
+Their expected values grow without bound, giving \(s_n\to\infty\)
+almost surely.
+
+For \(p>1\), take \(Y=n^\alpha\) on a subset of measure \(1/n\) of
+\([0,1]\) and \(Y=1\) elsewhere, with \(1/p<\alpha<1\). Then \(s\to1\)
+while \(\mathbb EY^p\to\infty\). Thus no fixed \(p>1\) works for all
+such variables under Lebesgue sampling. Adding sufficiently small
+independent uniform noise preserves any particular strict violation by
+continuity and gives an absolutely continuous distribution of values.
+For rational quadrature weights, replication applies the equal-weight
+theorem in the dimension given by a common denominator.
+

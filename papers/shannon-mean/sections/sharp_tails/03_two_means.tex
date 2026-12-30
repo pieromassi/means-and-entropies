@@ -1,0 +1,115 @@
+\subsection{Tail bounds with two prescribed means}
+
+The Shannon mean is computed using the arithmetic mean and a logarithmic
+moment. If both summaries are retained, one can often improve the sharp
+bound that uses $s$ alone. Let $\mu=\mathbb E_P Y>0$, $s=\Sh(Y)$, and set
+\[
+  Z=Y/\mu,\qquad D=\log(s/\mu)=D(Q\Vert P),\qquad
+  dQ=Z\,dP,\qquad a=t/\mu>e^D.
+\]
+For $E=\{Y\geq t\}$ write $b=P(E)$ and $x=Q(E)$. These quantities describe
+two different masses of the same event: its frequency under the original
+sampling law and its fraction of the total mass of $Y$. By definition of the
+threshold, $x\geq ab$. In particular, $b\leq 1/a$.
+
+Coarse-graining the two probability measures to the partition $\{E,E^c\}$
+gives the binary relative entropy inequality
+\begin{equation}\label{eq:binary-coarse-graining}
+  D(Q\Vert P)\geq \operatorname{kl}(x\Vert b),
+\end{equation}
+where
+\[
+  \operatorname{kl}(x\Vert b)=x\log\frac{x}{b}
+    +(1-x)\log\frac{1-x}{1-b}.
+\]
+This is the data-processing property of relative entropy; equivalently, it
+follows from conditional Jensen's inequality for $z\log z$ on the two
+groups. For $0<b<1$, the right-hand side increases with $x$ on $[b,1]$.
+Since $a>1$, we obtain
+\[
+  D\geq \operatorname{kl}(ab\Vert b)=:g_a(b),\qquad
+  g_a(b)=ab\log a+(1-ab)\log\frac{1-ab}{1-b},
+\]
+with \(g_a(0)=0\) and \(g_a(1/a)=\log a\) by continuity.
+In a finite uniform space, \(b=k/n\) when exactly \(k\) entries reach
+the threshold. When we optimize over all laws, the event mass is no
+longer restricted to multiples of \(1/n\). The question is whether these necessary
+constraints are also sufficient to realize a prescribed tail count or
+probability.
+
+\begin{proposition}[Two prescribed means]\label{prop:joint}
+Assume \(0<\mu\leq s<t\). For \(1\le k<n\), a nonnegative \(n\)-vector with
+arithmetic mean
+\(\mu\) and Shannon mean \(\Sh(y)=s\) can have at least \(k\) entries at
+or above \(t\) if and only if \(b=k/n\) satisfies \(ab\le1\)
+and \(g_a(b)\le D\). Among arbitrary laws with these means the largest
+tail probability is the unique solution of \(g_a(b)=D\) in \([0,1/a]\).
+\end{proposition}
+\begin{proof}
+Normalize by \(\mu\), so the variable \(Z\) has mean one and
+\(\mathbb E[Z\log Z]=D\). In the finite case select any \(k\) qualifying
+coordinates. In the
+population case use the entire event \(\{Z\geq a\}\). On the chosen
+set of probability \(b>0\) where \(Z\ge a\),
+let \(x\) be the contribution of the set to the mean. Then
+\(1\ge x\ge ab>b\). The binary bound \eqref{eq:binary-coarse-graining} and
+its monotonicity
+in \(x\) give \(D\ge g_a(b)\). Equality in the coarse-graining step
+holds exactly when \(Z\) is constant on each group of positive
+\(P\)-mass.
+
+The case $b=0$ gives the trivial necessary bound $D\ge0$.
+At the other endpoint $g_a(1/a)=\log a>D$ since $t>s$.
+Thus whenever the proposed conditions hold with $b>0$, we have
+$ab<1$ and $d=(1-ab)/(1-b)$ lies in $(0,1)$.
+The minimum is realized by values \(a\) and \(d\).
+For a finite vector, start with \(k\) entries at \(a\) and the remaining
+\(n-k\) at \(d\). Continuously transfer the mass of the lower group
+to one of the \(k\) upper entries. At the end every nonzero value is
+at least \(a\), so the logarithmic moment is at least \(\log a>D\).
+Continuity realizes the required \(D\) along the path. Since \(d<1<a\)
+and the lower entries only decrease, exactly \(k\) entries reach \(t\)
+after rescaling by $\mu$.
+
+For \(0<b<1/a\), \(g_a'(b)=a\log(a/d)-a+d>0\).
+The endpoint values are \(0\) and \(\log a\). At a positive root, the values
+\(a\) and \(d\) with probabilities
+\(b\) and \(1-b\) give an extremal law in normalized units since
+\(d<1<a\). When
+\(D=0\) the root is zero and the extremizer is constant.
+\end{proof}
+
+For a feasible pair of prescribed means $0<\mu\leq s\leq n\mu$
+and a threshold $t>s$, let $b_*$ be the unique root of
+$g_a(b)=D$ in $[0,1/a]$. Proposition~\ref{prop:joint}
+then gives the exact finite-dimensional count
+\begin{equation}\label{eq:joint-exact-count}
+  \max_{\substack{H_1(y)=\mu\\ \Sh(y)=s}}
+    K_y(t)=\lfloor nb_*\rfloor.
+\end{equation}
+Here the maximum is taken over nonnegative $n$-vectors.
+The feasibility interval follows from
+$D=\log n-\ent(q)\in[0,\log n]$ for $q_i=y_i/(n\mu)$; every value
+in this interval is attained by continuity along a path from
+the uniform probability vector to a point mass. In particular,
+if $\lfloor nb_*\rfloor=0$, a vector with the prescribed means
+exists and no coordinate reaches the threshold.
+Since $g_a$ is strictly increasing, its population root can
+be evaluated efficiently by bisection on $[0,1/a]$.
+
+\begin{remark}[Connection with Fano's inequality]
+The binary bound holds for every subset. For the optimal list in the
+uniform finite case, put $q_i=y_i/(n\mu)$ and let $A$
+consist of the $k$ largest coordinates of $q$, with $1\leq k<n$.
+Writing $x=\sum_{i\in A}q_i$ and
+$h_2(x)=-x\log x-(1-x)\log(1-x)$, the binary divergence inequality
+\eqref{eq:binary-coarse-graining} is equivalent to
+\[
+  \ent(q)\leq h_2(x)+x\log k+(1-x)\log(n-k).
+\]
+The average of the largest $k$ entries is at least the overall
+average $1/n$, so $x\ge k/n$ and the list error $1-x$ lies in the
+admissible range $[0,1-k/n]$. The bound is the list-decoding form of
+Fano's inequality \cite[Eq.~(11)]{sakai}, with alphabet size \(M=n\),
+list size \(k\), and constant side information.
+\end{remark}

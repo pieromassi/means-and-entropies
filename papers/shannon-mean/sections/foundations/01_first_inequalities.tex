@@ -1,0 +1,112 @@
+\subsection{Setting and first inequalities}
+For a positive vector \(x=(x_1,\ldots,x_n)\), write
+\[
+ S_r(x)=\sum_j x_j^r,\qquad \LS_r(x)=\sum_j x_j^r\log x_j.
+\]
+The formulas in the introduction define the Shannon mean and the power
+means of order \(p\ge1\). The formula \(H_p(x)=(S_p(x)/n)^{1/p}\)
+also applies to \(p<1\) with \(p\ne0\), and
+\(H_0(x)=(\prod_j x_j)^{1/n}\) by continuity. All logarithms are
+natural, and we use the continuous extension \(0\log0=0\) at zero.
+Both means are symmetric and homogeneous of degree one.
+
+\begin{theorem}[Arithmetic bound]\label{thm:am}
+For every nonnegative nonzero vector of length \(n\ge1\), \(H_1(x)\le\Sh(x)\), with equality exactly for constant vectors.
+\end{theorem}
+
+\begin{proof}
+Let $X$ have the empirical law $\frac1n\sum_{j=1}^n\delta_{x_j}$,
+and write $m=\mathbb E X=H_1(x)$. Since $s\mapsto s\log s$ is
+strictly convex,
+\[
+  m\log m\leq \mathbb E[X\log X]
+  =\frac{S_1(x)}{n}\frac{\LS_1(x)}{S_1(x)}
+  =m\log\Sh(x).
+\]
+Dividing by $m>0$ and exponentiating gives $H_1(x)\leq
+\Sh(x)$. Equality in Jensen's inequality holds precisely
+when $X$ is almost surely constant, that is, when all the $x_j$ are equal.
+\end{proof}
+
+\begin{proposition}[Power-mean monotonicity]\label{prop:monotone}
+For positive nonconstant \(x\), \(p\mapsto H_p(x)\) is strictly increasing on \(\mathbb R\).
+\end{proposition}
+\begin{proof}
+Put $f(r)=\log S_r(x)$ and $w_j=x_j^r/S_r(x)$. Then
+\[
+ f'(r)=\sum_j w_j\log x_j,\qquad
+ f''(r)=\sum_j w_j\bigl(\log x_j-f'(r)\bigr)^2>0
+\]
+for nonconstant $x$. Thus $\log H_p=(f(p)-f(0))/p$ increases
+strictly with $p$, with the limiting value $f'(0)=\log H_0$
+at zero. The inequality $\log H_1\le f'(1)=\log\Sh$
+is the corresponding tangent inequality.
+\end{proof}
+
+\begin{theorem}[Binary quadratic bound]\label{thm:binary}
+For \(n=2\), \(H_2(x)\le\Sh(x)\), with equality exactly when \(x_1=x_2\).
+\end{theorem}
+\begin{proof}
+Scale and permute the pair to \((1,t)\), \(0<t\le1\). Put
+\(f(t)=\tfrac12\log((1+t^2)/2)\) and \(g(t)=t\log t/(1+t)\).
+They agree at \(1\), and
+\[
+ (1+t)^2(f'-g')(t)=\frac{t^2-1}{t^2+1}-\log t.
+\]
+For \(0<s<1\), integrating \(1/u>4/(1+u)^2\) over \((s,1)\)
+gives \(\log s<2(s-1)/(s+1)\). Take \(s=t^2\) to get \(f'>g'\)
+on \((0,1)\). Integration up to \(1\) gives \(f(t)<g(t)\).
+\end{proof}
+In dimension two, \(\Sh\) is the power-exponential mean. Yang and
+Tian~\cite[(1.6)]{yang} record the inequality, citing the comparison
+theorem of P\'ales~\cite{pales}.
+
+\begin{remark}[Pairwise averaging and dimension dependence]
+The arithmetic mean stays fixed under pairwise averaging, so the
+arithmetic bound extends from pairs to vectors of arbitrary length
+by repeated averaging.
+
+For a normalized pair $(1,t)$, $0<t\leq1$, the logarithmic gap is
+\[
+  d(t)
+  := \log\frac{\Sh(1,t)}{H_1(1,t)}
+  = \frac{t\log t}{1+t}-\log\frac{1+t}{2},
+  \qquad
+  d'(t)=\frac{\log t}{(1+t)^2}.
+\]
+Since $d(1)=0$ and $d'(t)<0$ for $0<t<1$, the gap is strictly positive
+for distinct entries. Averaging $a,b$ in $x$ gives $x'$ with
+$H_1(x')=H_1(x)$. By homogeneity, the difference below is positive for $a\neq b$.
+\[
+  \log\Sh(x)-\log\Sh(x')
+  =
+  \frac{a+b}{S_1(x)}
+  \log\frac{\Sh(a,b)}{H_1(a,b)}
+  \geq 0.
+\]
+
+Now let $x^{(0)}=x$, and obtain $x^{(k+1)}$ from $x^{(k)}$
+by averaging its smallest and largest coordinates,
+$m_k$ and $M_k$. Put $m=H_1(x)$ and
+\[
+  V_k=\sum_j(x_j^{(k)}-m)^2.
+\]
+A direct computation gives
+\[
+  V_{k+1}=V_k-\frac12(M_k-m_k)^2.
+\]
+Since $V_k\geq 0$, summing this identity shows that
+$M_k-m_k\to 0$. The arithmetic mean is preserved, so each
+coordinate converges to $m$. By continuity,
+$\Sh(x^{(k)})$ decreases to $m$, giving a constructive proof
+of the arithmetic bound (Theorem~\ref{thm:am}).
+For a nonconstant positive vector, the first averaging step is
+strict. The Jensen proof also covers nonnegative vectors.
+\end{remark}
+
+For $p>1$, averaging also decreases $H_p$ whenever the
+coordinates being averaged are distinct, by strict convexity of
+$s^p$. Extending the binary quadratic bound thus requires comparing
+two means that both decrease under averaging. This leads to the
+question of how large the power-mean order can be for a given vector
+length.

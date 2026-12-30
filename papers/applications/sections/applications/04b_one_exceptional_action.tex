@@ -1,0 +1,28 @@
+\paragraph{One exceptional action.}
+For \(v=(d,0,\ldots,0)\), \(d>0\), the target fixes the probability of the first
+action at \(a=M_\omega(v)/d\). Solving \(\pi_{\beta_*}(1)=a\) gives
+\[
+  \beta_*=\frac{1}{d}\log\frac{(n-1)a}{1-a},\qquad
+  a=\frac{\log(1+(e^{\omega d}-1)/n)}{\omega d}.
+\]
+As \(d\to\infty\), \(1-a\sim(\log n)/(\omega d)\), hence \(\beta_*\to0\). Thus
+no positive lower endpoint works for all \(v\), even at fixed
+\(n\) and \(\omega\). With \(u=\omega d\), the displayed formula also
+gives \(\beta_*/\omega=1/P_n(e^u)\) for \(n\ge3\).
+Figure~\ref{fig:temperature} shows the change in the maximizing gap as \(n\)
+increases. The limiting value at zero is \(1/2\) by Taylor expansion.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{matching_temperature.pdf}
+\caption{Matching inverse temperature for one score \(d>0\) and \(n-1\)
+zero scores. Dots mark numerical maxima for \(n=10,100\) and the limiting
+value for \(n=2\). At \(d=0\) the matching parameter is not unique.}
+\label{fig:temperature}
+\end{figure}
+\paragraph{Computing the policy.}
+For a constant vector the uniform policy suffices. Otherwise any certified
+\(0<b\le p_n\) gives a valid search interval \([0,\omega/b]\), for instance with
+\(b=b_n\) from Proposition~\ref{prop:lower}. Using an overestimate of \(p_n\)
+can exclude a solution. If reaching or exceeding the target suffices, one can
+use the upper endpoint directly.

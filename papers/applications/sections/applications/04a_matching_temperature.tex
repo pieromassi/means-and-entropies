@@ -1,0 +1,56 @@
+An exponential change of variables gives \(p_n\) and \(q_n\) a
+second interpretation. The former determines how much weight to put
+on high scores to reach a given smooth maximum. The latter suffices
+for comparison with the average of the best \(k\) scores for every \(k\).
+
+\paragraph{Matching the mellowmax value.}
+For \(n\ge2\) scores \(v\in\mathbb R^n\), a Boltzmann policy selects action
+\(i\) with probability
+\(\pi_\beta(i)=e^{\beta v_i}/\sum_j e^{\beta v_j}\), where \(\beta\ge0\) is the
+inverse temperature.
+Write \(T_\beta\) for its expected score and \(M_\omega\) for the mellowmax
+value at \(\omega>0\),
+\[
+ T_\beta(v)=\sum_i\pi_\beta(i)v_i,\qquad
+ M_\omega(v)=\frac{1}{\omega}\log\!\left(\frac{1}{n}\sum_i e^{\omega v_i}\right).
+\]
+The maximum-entropy policy of Asadi and Littman \cite[\S6]{AL} chooses
+\(\beta_*\) so that
+\(T_{\beta_*}(v)=M_\omega(v)\). The comparison \(M_\omega\le T_\omega\)
+\cite[Supplement B, Lemma 5]{KUD} gives the upper endpoint \(\omega\) for a root
+search. We determine the smallest endpoint valid for every score vector of
+length \(n\).
+
+\begin{theorem}[Matching inverse temperature]\label{thm:temperature}
+For each nonconstant \(v\) the matching inverse temperature exists and is
+unique. For fixed \(\omega>0\),
+\[
+  0<\beta_*(v,\omega)\le\frac{\omega}{p_n},
+  \qquad
+  \sup_{v\ \mathrm{nonconstant}}\frac{\beta_*(v,\omega)}{\omega}=\frac1{p_n}.
+\]
+For \(n\ge3\), the maximizers, up to translation and permutation, are the vectors
+\(v=(\omega^{-1}\log A,0,\ldots,0)\) for a minimizer \(A\) in
+Theorem~\ref{thm:scalar}.
+For \(n=2\) the supremum is not attained.
+\end{theorem}
+
+\begin{proof}
+Put \(F(b)=\log(n^{-1}\sum_i e^{b v_i})\). Then \(F(0)=0\), \(F'(b)=T_b(v)\) and
+\(F''(b)=\operatorname{Var}_{\pi_b}(v)>0\). The secant slope
+\(F(\omega)/\omega\) lies strictly between \(T_0\) and \(T_\omega\). This proves
+existence and uniqueness.
+
+For \(\beta>0\), put \(x_i=e^{\beta v_i}\). With \(p=\omega/\beta\) we obtain
+\[
+  \log H_p(x)=\beta M_\omega(v),\qquad \log\Sh(x)=\beta T_\beta(v).
+\]
+As \(v\) varies, \(x\) ranges over the entire positive orthant. Thus
+\(T_\beta\ge M_\omega\) for every \(v\) exactly when \(p\le p_n\), by the
+definition of \(p_n\) and power-mean monotonicity. Since \(T_\beta\) increases
+strictly for nonconstant \(v\), this proves the bound and its optimality. At the
+endpoint, taking logarithms sends a common scaling of
+\(x\) to translation of all scores. Theorem~\ref{thm:scalar} gives
+\(x_A^{p_n}=A\) for each minimizing \(A\). The binary case follows from
+strictness in Theorem~\ref{thm:binary}.
+\end{proof}

@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite this repository when using its code and the relevant manuscript when citing mathematical results."
+title: "Means and Entropy"
+authors:
+  - family-names: Stignani
+    given-names: Massimiliano
+url: "https://github.com/pieromassi/means-and-entropy"
+repository-code: "https://github.com/pieromassi/means-and-entropy"

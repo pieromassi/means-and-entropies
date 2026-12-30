@@ -1,0 +1,30 @@
+\paragraph{A bound on the density.}
+Let \(Z\ge0\), \(\mathbb E Z=1\), \(Z\le M\) almost surely, where \(M>1\).
+Write \(D=\mathbb E[Z\log Z]\). There is now a sharp threshold that does not
+depend on the underlying probability space.
+
+\begin{proposition}\label{prop:bounded}
+For \(p\ge1\), the inequality \((\mathbb E Z^p)^{1/p}\le e^D\) holds for all
+such laws if and only if \(p\le b(M)\), where \(b(M)\in(1,2)\) is the
+unique root of \(M^p=1+pM\log M\).
+\end{proposition}
+\begin{proof}
+For \(1<p\le b(M)\), Lemma~\ref{lem:majorant} with \(\alpha=M\)
+gives \(\mathbb E Z^p\le1+pD\le e^{pD}\) by taking expectations.
+The case \(p=1\) follows from \(\mathbb E Z=1\) and \(D\ge0\) by Jensen's
+inequality.
+For the converse, put mass \(0<\varepsilon<1/M\) at \(M\) and the
+remaining mass at \((1-\varepsilon M)/(1-\varepsilon)\).
+Expansion at zero gives
+\[
+ \mathbb E Z^p-e^{pD}=\varepsilon(M^p-1-pM\log M)+O(\varepsilon^2).
+\]
+The coefficient is positive beyond the root by strict convexity in \(p\).
+\end{proof}
+
+This cutoff also follows from the sharp comparison of \(f\)-divergences
+in \cite{sv}. The coefficient
+\((M^p-1-p(M-1))/(M\log M-M+1)\) relating \(\mathbb E Z^p-1\) to \(D\)
+equals \(p\) at the cutoff. For instance, a certified bound \(Z\le10\)
+gives \(b(10)\simeq1.56995\), whereas a uniform law on ten points
+permits \(p_{10}\simeq1.84644\).

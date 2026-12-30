@@ -1,0 +1,97 @@
+The replication argument for quadrature weights raises a question.
+Two representations of the same rational weights can have different
+denominators. Which quantity determines the sharp order?
+
+\paragraph{The smallest atom.}
+Let \(w_i>0\), \(\sum_{i=1}^m w_i=1\), \(m\ge2\), and define
+\[
+ H_{p,w}(y)=\left(\sum_i w_i y_i^p\right)^{1/p},\qquad
+ \Sh_w(y)=\exp\!\left(\frac{\sum_i w_i y_i\log y_i}{\sum_i w_i y_i}\right).
+\]
+For rational weights one can repeat the observations according to a
+common denominator. This may greatly underestimate the admissible
+order. We give a direct argument using the smallest weight. Related
+extremal problems for finite probability spaces are studied
+in \cite{least}. The proof below is independent of that preprint.
+
+\begin{theorem}[Weighted comparison]\label{thm:weighted}
+Put \(a=\min_i w_i\). For \(0<b<1\) and \(u>0\) set
+\[
+ L_b(u)=\frac{\log(1-b+be^u)}u,\qquad
+ C_b(u)=\frac{\operatorname{logit} L_b(u)-\operatorname{logit} b}{u},\qquad
+ \operatorname{logit} z=\log\frac z{1-z}.
+\]
+The largest \(p\ge1\) for which \(H_{p,w}\le\Sh_w\) on the positive
+orthant is
+\[
+ p(w)=\left(\sup_{u>0} C_a(u)\right)^{-1}.
+\]
+In particular, \(p(w)=p_n\) whenever \(a=1/n\) for an integer \(n\ge2\).
+\end{theorem}
+\begin{proof}
+Fix \(p>1\) and normalize \(\sum_i w_i y_i=1\). If the comparison
+fails, the function
+\[
+ G(y)=\sum_i w_i y_i\log y_i-\frac1p\log S,\qquad S=\sum_i w_i y_i^p,
+\]
+has a negative minimum on the compact nonnegative simplex. A transfer
+of mass \(\varepsilon\) from a positive coordinate to a zero one,
+changing the two entries by \(-\varepsilon/w_j\) and
+\(\varepsilon/w_i\), changes \(G\) by
+\(\varepsilon\log\varepsilon+O(\varepsilon)<0\). The minimum is interior.
+
+As in Theorem~\ref{thm:scalar}, the multiplier equation says that \(h(y_i)\) is
+constant, where
+\(h(z)=1+\log z-z^{p-1}/S\). Its derivative changes sign once from
+positive to negative. There are exactly two levels, since the constant
+vector has gap zero. At the higher level \(z\), \(h'(z)<0\).
+If entries \(i,j\) both had this value, transferring mass between
+them as above would give \(S'=0\) and
+\(G''=(1/w_i+1/w_j)h'(z)<0\) at the minimum. Thus it suffices to test
+one high entry with weight \(b=w_i\).
+
+By homogeneity take the lower level to be one and the higher one to
+be \(e^{u/p}\). Writing \(\sigma(t)=1/(1+e^{-t})\), the comparison
+becomes
+\[
+  L_b(u)\le\sigma(\operatorname{logit} b+u/p)
+    \quad\Longleftrightarrow\quad C_b(u)\le1/p.
+\]
+To compare weights put \(\theta=\operatorname{logit} b\) and let \(T\) be uniform on
+\([0,u]\). Integrating the logistic function gives
+\(L_b(u)=\mathbb E\sigma(\theta+T)\).
+Since \(\sigma'=\sigma(1-\sigma)\),
+\[
+ \frac{d}{d\theta}L_b(u)=L_b(u)(1-L_b(u))-\operatorname{Var}(\sigma(\theta+T)).
+\]
+Consequently
+\[
+ \frac{d}{d\theta}\big(\operatorname{logit} L_b(u)-\theta\big)
+ =-\frac{\operatorname{Var}(\sigma(\theta+T))}{L_b(u)(1-L_b(u))}<0 .
+\]
+For each \(u\) the largest \(C_b(u)\) is therefore attained at \(b=a\).
+This weight occurs among the \(w_i\), so the test is also necessary. Finally
+\(0<C_a(u)<1\) because
+the average lies strictly between the two endpoint values.
+The limits of \(C_a\) at zero and infinity are \(1/2\) and \(0\),
+respectively, by Taylor expansion and \(1-L_a(u)\sim-\log(a)/u\).
+Continuity gives a supremum strictly less than one. The formula follows,
+and comparison with uniform weights proves the last assertion.
+\end{proof}
+
+For the quadrature weights \((3333,3333,3334)/10000\), scalar optimization
+gives \(p(w)\simeq1.98059\), whereas replication yields
+\(p_{10000}\simeq1.37051\). These estimates concern the values at the
+nodes. The quadrature error depends separately on the integrand and
+the rule.
+
+\paragraph{Weighted scores.}
+For positive base weights \(w\) the corresponding operators are
+\[
+ M_{\omega,w}(v)=\frac{1}{\omega}\log\sum_i w_i e^{\omega v_i},
+ \qquad
+ T_{\beta,w}(v)=\frac{\sum_i w_i v_i e^{\beta v_i}}
+                      {\sum_i w_i e^{\beta v_i}}.
+\]
+Substituting \(y_i=e^{\beta v_i}\) as in Theorem~\ref{thm:temperature} gives the
+optimal upper endpoint \(\omega/p(w)\) for the matching parameter.

@@ -1,0 +1,15 @@
+\paragraph{A threshold fixed before sampling.}
+The uniform estimate for the empirical distribution applies even
+when \(t\) is chosen from the data. For independent observations and a fixed \(t\),
+\(K(t)\) is binomial and one may use a one-sided Clopper--Pearson
+limit \cite{cp}. Let \(U\) denote any integer upper bound for \(K(t)\)
+in \([0,n]\), for instance \eqref{eq:exact-count} or the largest feasible count
+in Proposition~\ref{prop:joint}, with zero if none is feasible.
+For \(0<t\le s_n\) use \(U=n\), and for an all-zero sample use \(U=0\).
+
+The upper limit is increasing in the count, so replacing \(K(t)\) by
+\(U\) preserves coverage. For \(U<n\) take the \(1-\eta\) quantile
+of \(\operatorname{Beta}(U+1,n-U)\), and for \(U=n\) take one.
+For instance, with \(n=1000\) and no possible exceedance, the fixed
+threshold gives \(1-0.05^{1/1000}\simeq0.0030\) at confidence \(0.95\),
+whereas the simultaneous estimate gives approximately \(0.0429\).

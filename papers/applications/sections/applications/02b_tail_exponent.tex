@@ -1,0 +1,47 @@
+\paragraph{The sharp exponent for tail counts.}
+The exponent \(p_n\) controls the entire moment. If only
+\(\widehat P_n(t)\) is to be bounded, the power of \(s/t\) can be increased.
+
+\begin{theorem}\label{thm:count-order}
+For \(n\ge2\), the largest \(q>0\) such that
+\(\widehat P_n(t)\le(s/t)^q\) for every nonzero nonnegative \(n\)-vector
+and every \(t>s=\Sh(y)\) is
+\begin{equation}\label{eq:count-order}
+ q_n=\frac{\log n}{W((n-1)/e)}.
+\end{equation}
+Moreover, \(q_n>p_n\) for all \(n\ge2\) and
+\(q_n-p_n\sim1/\log n\).
+\end{theorem}
+\begin{proof}
+For \(K(t)=k>0\) we have \(k<n\) and \(t/s\le e^{w_k}\).
+Thus \(k/n\le e^{-qw_k}\) suffices for the desired inequality.
+It is also necessary, by the equality vector in
+Proposition~\ref{prop:largest} with \(t=se^{w_k}\). Hence
+\[
+ q_n=\min_{1\le k<n}\frac{\log(n/k)}{w_k}.
+\]
+Put \(f(w)=\log(1+we^{w+1})\), so that \(f(w_k)=\log(n/k)\).
+For \(w\ge0\),
+\[
+ f''(w)=\frac{e^{w+1}(w+2-e^{w+1})}{(1+we^{w+1})^2}<0.
+\]
+Since \(f(0)=0\), \(f(w)/w\) decreases strictly on \((0,\infty)\).
+The largest \(w_k\) occurs at \(k=1\), giving \eqref{eq:count-order}.
+For the corresponding equality vector with \(s=1\), the power-mean
+comparison gives \(e^{p_n w_1}+(n-1)e^{-p_n}\le n\). In particular
+\(p_n w_1<\log n\).
+
+Write \(L=\log n\). From \(w_1+\log w_1=L-1+o(1)\) we first obtain
+\(w_1\sim L\) and then \(w_1=L-\log L-1+o(1)\). Consequently
+\[
+ q_n=1+\frac{\log L+1}{L}+o(1/L),\qquad
+ p_n=1+\frac{\log L}{L}+o(1/L),
+\]
+where the second expansion follows from Theorem~\ref{thm:bounds}.
+Subtracting proves the assertion.
+\end{proof}
+
+For \(n=100\) the two exponents are approximately \(1.61147\) and
+\(1.75191\). At \(t=15s\), the first power bound allows one exceedance
+and the second excludes even one. For a single threshold \eqref{eq:exact-count}
+always gives the exact answer.

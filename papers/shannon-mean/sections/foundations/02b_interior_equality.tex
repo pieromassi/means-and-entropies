@@ -1,0 +1,71 @@
+\subsubsection{An interior equality point and strict decrease}
+\begin{lemma}[Nonconstant interior equality]\label{lem:interior}
+For \(n\ge3\) there is \(y\in K_n\), with all coordinates positive
+and \(y\ne\one\), for which \(F_{n,p_n}(y)=0\).
+\end{lemma}
+\begin{proof}
+Choose \(b=(p_n+2)/2<2\) and \(r_k=p_n+(b-p_n)/k\) for \(k\ge1\).
+Each \(r_k>p_n\) has a positive witness \(y^{(k)}\in K_n\) with
+\(F_{n,r_k}(y^{(k)})<0\). By Lemma~\ref{lem:local} the same radius
+\(\delta>0\) works for all these orders. Inside that radius the gap is
+positive except at \(\one\), where it is zero. Consequently
+\[
+ \|y^{(k)}-\one\|_\infty\ge\delta\qquad\text{for every }k.
+\]
+Compactness gives a convergent subsequence with limit \(y\in K_n\).
+The distance inequality passes to the limit. Since the only constant
+vector in \(K_n\) is \(\one\), \(y\) is nonconstant. Joint continuity
+gives \(F_{n,p_n}(y)\le0\), while admissibility gives the opposite
+inequality. Thus \(y\) is a global minimizer with value zero.
+
+It remains to exclude zero coordinates. If \(y_i=0\), choose \(j\)
+with \(y_j>0\), possible since \(\sum_jy_j=n\). For
+\(0<\varepsilon<y_j/2\), keep every other coordinate fixed and make
+the transfer
+\[
+ (0,y_j)\longmapsto(\varepsilon,y_j-\varepsilon).
+\]
+The new vector \(y^\varepsilon\) still belongs to \(K_n\). Write
+\(p=p_n\). The change in the first sum before division by \(n\) is
+\(\varepsilon\log\varepsilon+O(\varepsilon)\), because \(u\log u\)
+has bounded derivative on \([y_j/2,y_j]\). The change in \(S_p\) is
+\(\varepsilon^p+(y_j-\varepsilon)^p-y_j^p=O(\varepsilon)\).
+As \(S_p(y)>0\), the change in its logarithm is also \(O(\varepsilon)\).
+Hence
+\[
+ F_{n,p}(y^\varepsilon)-F_{n,p}(y)
+ =\varepsilon\bigl(n^{-1}\log\varepsilon+O(1)\bigr)<0
+\]
+for sufficiently small \(\varepsilon\). This contradicts minimality.
+\end{proof}
+
+By Proposition~\ref{prop:range}, any boundary point of \(K_n\) with
+zero gap at \(p_n\) would also be a global minimizer. The same transfer
+would strictly decrease the gap. This applies also at \(p_2=2\), since
+the transfer estimate requires only \(p_n\ge1\). Thus every nonnegative,
+nonzero equality vector at the sharp order is strictly positive.
+In particular, positive constant vectors still give equality.
+
+\begin{proposition}[Strict decrease]\label{prop:decrease}
+For every \(n\ge2\), \(p_{n+1}<p_n\).
+\end{proposition}
+\begin{proof}
+Proposition~\ref{prop:range} gives \(p_3<2=p_2\). For \(n\ge3\),
+let \(x\) be an equality vector from Lemma~\ref{lem:interior}.
+The idea is to append the common mean and then lower that coordinate
+slightly. Put \(p=p_n\), \(a=H_p(x)=\Sh(x)\), and \(B=S_1(x)\).
+For \(t>0\) the new gap is
+\[
+ g(t)=\log\frac{\Sh(x,t)}{H_p(x,t)}
+ =\frac{B\log a+t\log t}{B+t}
+       -\frac1p\log\frac{na^p+t^p}{n+1}.
+\]
+Appending \(a\) preserves both means, so \(g(a)=0\). Differentiating gives
+\[
+ g'(a)=\frac1{B+a}-\frac1{(n+1)a}>0,
+\]
+since \(B/n=H_1(x)<\Sh(x)=a\). Thus some \(t<a\) gives \(g(t)<0\).
+The order \(p_n\) fails in dimension \(n+1\). Since that dimension's
+admissible interval is closed, \(p_{n+1}<p_n\).
+\end{proof}
+

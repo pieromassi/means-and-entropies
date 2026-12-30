@@ -1,0 +1,130 @@
+\begin{lemma}\label{lem:equality-upper-bound}
+Let $n\ge2$ and $A>1$. Define
+\[
+    w=\frac{\log\bigl(1+(A-1)/n\bigr)}{\log A},
+    \qquad
+    x=\frac{(n-1)w}{1-w}.
+\]
+Then $1<x<A$, and
+\[
+    p_n\le\frac{\log A}{\log x}.
+\]
+\end{lemma}
+
+\begin{proof}
+Consider $\boldsymbol{x}=(x,1,\ldots,1)$ and suppose we want
+$x^p=A$. Then
+\[
+    H_p(\boldsymbol{x})^p=1+\frac{A-1}{n},
+    \qquad
+    \Sh(\boldsymbol{x})^p=A^{x/(n-1+x)}.
+\]
+These expressions agree precisely when
+\[
+    \frac{x}{n-1+x}
+    =\frac{\log\bigl(1+(A-1)/n\bigr)}{\log A}
+    =w.
+\]
+Solving for $x$ gives the formula in the statement.
+
+To check that the resulting exponent is well defined, apply the
+strict geometric--arithmetic mean inequality and the strict
+arithmetic--Shannon mean inequality to $(A,1,\ldots,1)$. This gives
+\[
+    A^{1/n}
+    <\frac{n-1+A}{n}
+    <A^{A/(n-1+A)}.
+\]
+Taking logarithms and dividing by $\log A>0$, we obtain
+\[
+    \frac1n<w<\frac{A}{n-1+A}.
+\]
+Since $s\mapsto s/(n-1+s)$ is strictly increasing, these inequalities
+give $1<x<A$.
+
+Now set $p=\log A/\log x>1$. By construction,
+$H_p(\boldsymbol{x})=\Sh(\boldsymbol{x})$. For every
+$q>p$, strict monotonicity of the power means gives
+\[
+    H_q(\boldsymbol{x})>H_p(\boldsymbol{x})
+    =\Sh(\boldsymbol{x}).
+\]
+Thus every $q>p$ fails on this vector, proving $p_n\le p$.
+\end{proof}
+
+We now choose $A$. Writing $A=1+n\delta$ gives
+$H_p(\boldsymbol{x})^p=1+\delta$ exactly. We want this power mean
+raised to $p$ to be close to one, while $\log A$ remains close to
+$\log n$. A simple choice satisfying both requirements is
+$\delta=1/\log n$.
+
+\begin{theorem}\label{thm:upper-sequence}
+Let $n\ge3$, write $L=\log n$, and define
+\[
+    A_n=1+\frac{n}{L},
+    \qquad
+    w_n=\frac{\log(1+1/L)}{\log A_n},
+    \qquad
+    x_n=\frac{(n-1)w_n}{1-w_n},
+    \qquad
+    c_n=\frac{\log A_n}{\log x_n}.
+\]
+Then
+\[
+    b_n\le p_n\le\min\{2,c_n\}.
+\]
+Moreover, as $n\to\infty$,
+\[
+    c_n-1
+    =\frac{\log L}{L}
+     +O\!\left(\frac{(\log L)^2}{L^2}\right).
+\]
+\end{theorem}
+
+\begin{proof}
+The upper bound follows from Lemma~\ref{lem:equality-upper-bound} with $A=A_n$ and the
+bound $p_n\le2$ from Proposition~\ref{prop:range}. The lower bound $b_n\le p_n$
+is Proposition~\ref{prop:lower}.
+
+For the asymptotics, write $\ell=\log L$. Since
+$A_n=(n/L)(1+L/n)$, we have
+\[
+    \log A_n=L-\ell+O(L/n).
+\]
+Together with $\log(1+1/L)=L^{-1}+O(L^{-2})$, this gives
+\[
+    w_n
+    =\frac{1}{L^2}
+      \left(1+O\!\left(\frac{\ell}{L}\right)\right).
+\]
+Consequently,
+\[
+    x_n
+    =\frac{n}{L^2}
+      \left(1+O\!\left(\frac{\ell}{L}\right)\right),
+    \qquad
+    \log x_n=L-2\ell+O\!\left(\frac{\ell}{L}\right).
+\]
+Subtracting the two logarithms before taking their ratio yields
+\[
+    c_n-1
+    =\frac{\log A_n-\log x_n}{\log x_n}
+    =\frac{\ell+O(\ell/L)}
+           {L-2\ell+O(\ell/L)}
+    =\frac{\ell}{L}
+     +O\!\left(\frac{\ell^2}{L^2}\right).
+\]
+This proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bounds}]
+By Proposition~\ref{prop:lower-rate} and Theorem~\ref{thm:upper-sequence},
+\[
+    0\le (p_n-1)-\frac{\ell}{L}
+    \le (c_n-1)-\frac{\ell}{L}
+    =O\!\left(\frac{\ell^2}{L^2}\right).
+\]
+Since $\ell/L\to0$, division by $\ell/L$ also gives the asymptotic
+equivalence.
+\end{proof}
+

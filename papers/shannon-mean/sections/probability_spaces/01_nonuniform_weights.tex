@@ -1,0 +1,173 @@
+\subsection{From equal to nonuniform weights}
+
+The equally weighted mean can be regarded as a moment of a random variable
+on a finite probability space. To make this interpretation explicit, let
+$(\Omega,\mathcal F,P)$ be a probability space. Put
+\(\log^+y=\max(\log y,0)\) for \(y>0\) and \(\log^+0=0\).
+Let \(Y\ge0\) satisfy
+\[
+  0<\mu=\mathbb E_P Y<\infty,
+  \qquad \mathbb E_P[Y\log^+Y]<\infty.
+\]
+Define
+\[
+  H_p(Y)=(\mathbb E_P Y^p)^{1/p},\qquad
+  \Sh(Y)=\exp\left(\frac{\mathbb E_P[Y\log Y]}{\mu}\right),
+  \quad p\geq1,
+\]
+allowing the power mean to be infinite when the moment does not exist.
+
+For a fixed finite law on $m\geq2$ labels of masses $w_i>0$,
+$\sum_{i=1}^m w_i=1$, with $Y=y_i$ on label $i$, these expressions become
+\[
+  H_{p,w}(y)=\left(\sum_{i=1}^m w_i y_i^p\right)^{1/p},
+  \qquad
+  \Sh_w(y)=\exp\left(\frac{\sum_{i=1}^m w_i y_i\log y_i}{\sum_{i=1}^m w_i y_i}\right).
+\]
+The original setting corresponds to $w_i=1/n$. Unequal weights occur
+naturally when observations represent groups of different sizes or when an
+integral is approximated by a quadrature rule with positive normalized
+weights.
+
+For rational weights, one can repeat the observations according to a common
+denominator and apply the equal-weight theorem. This yields a valid bound,
+but its order depends on the chosen representation of the weights rather
+than solely on the probability law. Moreover, a large denominator can make
+the bound unnecessarily weak. We therefore ask for the largest order $p(w)$
+for which $H_{p,w}(y)\leq \Sh_w(y)$ for every positive vector $y$.
+
+\begin{theorem}[Weighted comparison]\label{thm:weighted}
+Let \(a=\min_i w_i\) be the least positive atom mass of the fixed law. For \(0<b<1\) and \(u>0\) set
+\[
+ L_b(u)=\frac{\log(1-b+be^u)}u,\qquad
+ C_b(u)=\frac{\operatorname{logit} L_b(u)-\operatorname{logit} b}{u},\qquad
+ \operatorname{logit} z=\log\frac z{1-z}.
+\]
+The largest \(p\ge1\) for which \(H_{p,w}\le\Sh_w\) on the positive
+orthant is
+\[
+ p(w)=\left(\sup_{u>0} C_a(u)\right)^{-1}.
+\]
+In particular, \(p(w)=p_n\) whenever \(a=1/n\) for an integer \(n\ge2\).
+\end{theorem}
+\begin{proof}
+The order \(p=1\) follows from Jensen's inequality for \(z\log z\).
+For \(p>1\), homogeneity allows us to divide by the weighted arithmetic
+mean and assume \(\sum_i w_i y_i=1\). If the comparison
+fails, the function
+\[
+ G(y)=\sum_i w_i y_i\log y_i-\frac1p\log S,\qquad S=\sum_i w_i y_i^p,
+\]
+has a negative minimum on the compact nonnegative simplex. As in
+Lemma~\ref{lem:interior}, a transfer of mass \(\varepsilon\) from a positive coordinate to a zero one,
+changing the two entries by \(-\varepsilon/w_j\) and
+\(\varepsilon/w_i\), changes \(G\) by
+\(\varepsilon\log\varepsilon+O(\varepsilon)<0\). The minimum is interior.
+
+As in Theorem~\ref{thm:scalar}, the multiplier equation says that \(h(y_i)\) is
+constant, where
+\(h(z)=1+\log z-z^{p-1}/S\). Its derivative changes sign once from
+positive to negative. There are exactly two levels, since the constant
+vector has gap zero. At the higher level \(z\), \(h'(z)<0\).
+If entries \(i,j\) both had this value, transferring mass between
+them as above would give \(S'=0\) and
+\(G''=(1/w_i+1/w_j)h'(z)<0\) at the minimum. Thus it suffices to test
+one high entry with weight \(b=w_i\).
+
+By homogeneity take the lower level to be one and the higher one to
+be \(e^{u/p}\). Writing \(\sigma(t)=1/(1+e^{-t})\), the comparison
+becomes
+\[
+  L_b(u)\le\sigma(\operatorname{logit} b+u/p)
+    \quad\Longleftrightarrow\quad C_b(u)\le1/p.
+\]
+To compare weights put \(\theta=\operatorname{logit} b\) and let \(T\) be uniform on
+\([0,u]\). Integrating the logistic function gives
+\(L_b(u)=\mathbb E\sigma(\theta+T)\).
+Since \(\sigma'=\sigma(1-\sigma)\),
+\[
+ \frac{d}{d\theta}L_b(u)=L_b(u)(1-L_b(u))-\operatorname{Var}(\sigma(\theta+T)).
+\]
+Consequently
+\[
+ \frac{d}{d\theta}\big(\operatorname{logit} L_b(u)-\theta\big)
+ =-\frac{\operatorname{Var}(\sigma(\theta+T))}{L_b(u)(1-L_b(u))}<0 .
+\]
+For each \(u\) the largest \(C_b(u)\) is therefore attained at \(b=a\).
+This weight occurs among the \(w_i\), so the test is also necessary. Finally
+\(0<C_a(u)<1\) because
+the average lies strictly between the two endpoint values.
+The limits of \(C_a\) at zero and infinity are \(1/2\) and \(0\),
+respectively, by Taylor expansion and \(1-L_a(u)\sim-\log(a)/u\).
+Continuity gives a supremum strictly less than one. The formula follows,
+and comparison with uniform weights proves the last assertion.
+\end{proof}
+
+By continuity the comparison extends to nonnegative nonzero vectors.
+
+\begin{remark}[Relation to the least-atom moment comparison]
+In a related preprint, Kripner et al.~\cite[Theorem~3.1]{least}
+prove a general fixed-moment comparison on finite probability spaces:
+for $f,g\in C^1([0,\infty))\cap C^2((0,\infty))$ with
+$f''>0$ and $g''/f''$ strictly increasing, the largest $g$-moment at mean one and
+fixed $f$-moment is attained (apart from the constant case) by a two-level vector with its higher value on
+an atom of smallest mass. For $f(z)=z\log z$ and $g(z)=z^p$,
+\[
+  \frac{g''(z)}{f''(z)}=p(p-1)z^{p-1}
+\]
+is strictly increasing for $p>1$. The endpoint regularity assumption
+can be accommodated by simultaneously regularizing the generators as
+$f_\varepsilon(z)=(z+\varepsilon)\log(z+\varepsilon)$ and
+$g_\varepsilon(z)=(z+\varepsilon)^p$, for which the same monotonicity
+holds. For a fixed mean-one vector, the regularized theorem gives a
+least-atom vector with the same \(f_\varepsilon\)-moment and no smaller
+\(g_\varepsilon\)-moment. Along a subsequence the selected atom is fixed
+and the vectors converge in the compact mean-one simplex. Uniform
+convergence of the generators on the bounded coordinate range preserves
+the moment equality and inequality in the limit.
+In particular, their result also yields the least-atom reduction for
+the mean comparison here. Our direct proof gives the explicit scalar
+formula and the comparison between different atom masses.
+\end{remark}
+
+For $0<a\leq 1/2$, define
+\[
+  \pi(a)=\left(\sup_{u>0}C_a(u)\right)^{-1}.
+\]
+Theorem~\ref{thm:weighted} gives
+\[
+  p(w)=\pi(a),\qquad p_n=\pi(1/n).
+\]
+In fact, for $n\ge3$ and $u>0$ we have
+$L_{1/n}(u)=w_{e^u}$ and
+$C_{1/n}(u)=\log(x_{e^u})/u=1/P_n(e^u)$.
+
+For every \(u>0\), \(C_a(u)\) decreases strictly with \(a\) by the
+variance identity in the proof. At zero its Taylor expansion is
+\[
+  C_a(u)=\frac12+\frac{1-2a}{24}u+O(u^2).
+\]
+For \(a<1/2\) the supremum is therefore greater than \(1/2\) and
+attained at a finite positive \(u\), since \(C_a(u)\to0\) at infinity.
+If \(a_1<a_2<1/2\), evaluating \(C_{a_1}\) at a maximizer for \(a_2\)
+gives \(\pi(a_1)<\pi(a_2)\). The binary case gives
+\(\pi(1/2)=p_2=2\) by Theorem~\ref{thm:binary}, giving strictness
+also at \(1/2\).
+
+The extension \(C_a(0)=1/2\) is jointly continuous by Taylor
+expansion, uniformly for \(a\) in compact subintervals of \((0,1/2]\).
+The identity
+\[
+  L_a(u)=1+\frac{\log(a+(1-a)e^{-u})}{u}
+\]
+gives \(1-L_a(u)\sim-\log(a)/u\) uniformly on these subintervals.
+Thus \(C_a(u)=O(\log(u)/u)\) uniformly at infinity there, so the
+supremum is continuous in \(a\). Finally, monotonicity and
+\(\pi(1/n)=p_n\to1\) give \(\lim_{a\downarrow0}\pi(a)=1\).
+
+For example, the weights $(3333,3333,3334)/10000$ give a sharp order close
+to $1.98059$, whereas the replication argument with denominator $10000$
+gives only \(p_{10000}\simeq1.37051\). These orders are numerical
+estimates. The first is close to the equal-weight three-point order. This
+comparison concerns the values at the quadrature nodes; it does not estimate
+the error of the quadrature rule itself.

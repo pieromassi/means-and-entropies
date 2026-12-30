@@ -1,0 +1,101 @@
+\subsection{Bounded densities}
+
+On a nonatomic probability space, events of arbitrarily small
+positive probability can carry exceptionally large values. The finite
+least-atom condition therefore has no direct analogue. A natural
+alternative is to restrict the concentration of the normalized
+variable by bounding its Radon--Nikodym derivative. Set
+\[
+  Z=\frac{Y}{\mu},\qquad \mathbb E_P Z=1,
+  \qquad dQ=Z\,dP.
+\]
+Then $Q$ is a probability measure absolutely continuous with respect to the
+reference measure $P$. The density here is the Radon--Nikodym derivative
+$dQ/dP$, not necessarily a density with respect to Lebesgue measure. One has
+\[
+  D(Q\Vert P)=\mathbb E_P[Z\log Z]
+  =\log\frac{\Sh(Y)}{\mu},
+  \qquad
+  \frac{H_p(Y)}{\mu}=(\mathbb E_P Z^p)^{1/p}.
+\]
+Consequently the mean inequality is equivalent to
+\[
+  (\mathbb E_P Z^p)^{1/p}\leq \exp(D(Q\Vert P)),
+\]
+or, for $p>1$, to $D_p(Q\Vert P)\leq pD(Q\Vert P)/(p-1)$ whenever the
+divergences are finite. This is the probability-space version of the entropy
+comparison in Section~\ref{sec:entropy-divergence}.
+
+A bound $Z\leq M$ limits the factor by which $Q$ can increase the mass of
+any event relative to $P$. Such a bound holds, for example, when a
+nonnegative integrand has a known upper bound relative to its positive mean,
+or when the likelihood ratio of two probability measures is bounded. On a
+finite space with smallest atom $a$, normalization gives $Z_i\leq 1/a$
+automatically. In particular, uniform weights give $Z_i\leq n$. On a
+nonatomic space no analogous finite bound follows merely from $\mathbb E_P
+Z=1$.
+
+When only the bound \(M\) is prescribed, we can ask for an order that
+works uniformly over all reference spaces and all such densities.
+
+\begin{proposition}\label{prop:bounded}
+Fix $M>1$ and $p\geq1$. The inequality
+\[
+  (\mathbb E_P Z^p)^{1/p}\leq \exp(\mathbb E_P[Z\log Z])
+\]
+holds for every probability space and every measurable $0\leq Z\leq M$ with
+$\mathbb E_P Z=1$ if and only if $1\leq p\leq b(M)$, where $b(M)\in(1,2)$ is
+the unique root of
+\[
+  M^p=1+pM\log M.
+\]
+\end{proposition}
+\begin{proof}
+Put \(D=\mathbb E_P[Z\log Z]\) and \(F(p)=M^p-1-pM\log M\).
+The scalar argument of Proposition~\ref{prop:lower} applies to every
+real $M>1$. Indeed, $\log M+1/M>1$ and $M-1/M>2\log M$, so
+$(p-1)\log M-\log(p\log M+1/M)$ increases strictly for $p\ge1$
+and changes sign between one and two. Its sign is that of $F(p)$.
+
+For \(1<p\le b(M)\), Lemma~\ref{lem:majorant} with \(\alpha=M\)
+gives \(\mathbb E_P Z^p\le1+pD\le e^{pD}\) by taking expectations.
+The case \(p=1\) follows from \(\mathbb E_P Z=1\) and \(D\ge0\) by Jensen's
+inequality.
+For the converse, put mass \(0<\varepsilon<1/M\) at \(M\) and the
+remaining mass at \(z_\varepsilon=(1-\varepsilon M)/(1-\varepsilon)\).
+Since $z_\varepsilon=1-(M-1)\varepsilon+O(\varepsilon^2)$,
+\[
+\begin{aligned}
+ \mathbb E_P Z^p
+   &=1+\varepsilon\bigl(M^p-1-p(M-1)\bigr)+O(\varepsilon^2),\\
+ D &=\varepsilon\bigl(M\log M-(M-1)\bigr)+O(\varepsilon^2).
+\end{aligned}
+\]
+It follows that
+\[
+ \mathbb E_P Z^p-e^{pD}=\varepsilon(M^p-1-pM\log M)+O(\varepsilon^2).
+\]
+The coefficient is positive beyond the root by strict convexity in \(p\).
+\end{proof}
+
+Taking $M=n$ recovers the lower bound $b_n=b(n)$ of
+Section~\ref{sec:lower-bound}, not the sharp equal-weight exponent $p_n$.
+More generally, $b(1/a)\leq p(w)$ for a finite space with smallest atom $a$.
+The distinction is important: the bounded-density theorem allows arbitrarily
+small atom masses, whereas the weighted theorem fixes the underlying finite
+law. The former therefore solves a larger extremal problem.
+
+For instance, on a uniform ten-point space one has $p_{10}\simeq1.84644$.
+Knowing only that a normalized density is bounded by $10$ yields the sharp
+universal order $b(10)\simeq1.56995$.
+
+The comparison can also be viewed in the framework of
+$f$-divergence inequalities under bounded likelihood ratios
+\cite[Theorem~6 and Remark~11]{sv}. Indeed, with generators
+\[
+  f_p(z)=z^p-1-p(z-1),\qquad g(z)=z\log z-z+1,
+\]
+their expectations under $P$ are $\mathbb E_P Z^p-1$ and
+$D(Q\|P)$, respectively. The pointwise inequality
+$f_p(z)\leq p\,g(z)$ on $[0,M]$ used in the proof is equivalent to
+$z^p\leq 1+pz\log z$.

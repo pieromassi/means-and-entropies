@@ -1,0 +1,14 @@
+To see why the scale $\log L/L$ arises, consider
+$x=(e^t,1,\ldots,1)$, put $m=n-1$, $r=e^t/m$ and
+$E=e^{(p-1)t}$. An exact calculation gives
+\[
+  p\log\frac{H_p(x)}{\Sh(x)}
+  =\log(1+rE)-\log(1+1/m)-\frac{prt}{1+r}.
+\]
+Choose $r=L^{-2}$, so $t=\log m-2\log L\sim L$.
+If $E\asymp L$ and $p\to1$, $rE\to0$ and $1/m=o(rE)$.
+The heuristic balance at equality is
+$rE\approx prt$, suggesting $E\sim t$ and hence
+$p-1\approx\log t/t\sim\log L/L$. In this regime $e^{pt}=mrE$
+is of order $n/L$. This motivates prescribing $A=e^{pt}$ at
+roughly this scale rather than solving for $p$ directly.

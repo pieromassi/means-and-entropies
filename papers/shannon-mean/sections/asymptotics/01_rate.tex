@@ -1,0 +1,17 @@
+\subsection{Rate of convergence}
+\begin{theorem}\label{thm:bounds}
+As $n\to\infty$,
+\begin{equation}\label{eq:asymptotic}
+    p_n-1=\frac{\log\log n}{\log n}
+           +O\!\left(\frac{(\log\log n)^2}{(\log n)^2}\right).
+\end{equation}
+In particular, $p_n-1\sim(\log\log n)/\log n$.
+\end{theorem}
+
+Write $L=\log n$ and $\ell=\log L$. We bound $p_n$ between two
+computable exponents. The lower exponent $b_n$ works for every vector
+in dimension $n$. The upper exponent $c_n$ gives equality on a
+particular nonconstant vector, so all larger exponents fail on that
+vector. We prove Theorem~\ref{thm:bounds} by comparing their asymptotics
+at the end of Section~\ref{sec:upper}, using the upper bound of
+Theorem~\ref{thm:upper-sequence}.

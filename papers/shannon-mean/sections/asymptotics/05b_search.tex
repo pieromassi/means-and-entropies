@@ -1,0 +1,77 @@
+Write \(L=\log n\) and \(m=n-1\). For \(t\ge1\) and \(1\le p\le2\),
+the equality gap in~\eqref{eq:gap} satisfies
+\[
+  F_n(t,p)=\frac{L}{p}-\frac{mt}{m+e^t}
+           -\frac1p\log(1+me^{-pt})
+           \ge \frac{L}{2}-m(t+1)e^{-t}.
+\]
+Choose \(T\ge1\) with \(m(T+1)e^{-T}<L/2\). Since
+\((t+1)e^{-t}\) decreases, equality at an exponent \(p\le2\) requires
+\(t<T\). At a minimizer, \(u=p_nt\) and \(p_n<2\) for \(n\ge3\).
+Thus \([0,2T]\) contains every minimizer.
+
+The derivative of $P_n(e^u)$ has the sign of $t(u)-ut'(u)$, where
+\[
+  t'(u)=\frac{u f'(u)-f(u)}{f(u)(u-f(u))},\qquad
+  f'(u)=\frac{e^u}{n-1+e^u}.
+\]
+By Proposition~\ref{prop:unique-profile} this sign changes exactly
+once, from negative to positive. With right endpoint $2T$, we halve
+the left endpoint from $0.01$ as needed until its sign is negative.
+We bisect at 80 decimal digits to a width below $10^{-35}$ and
+check that $F_n$ and $\partial_t F_n$ have absolute values at most
+$10^{-32}$. We repeat at 110 digits, increasing to 150 and 200 if
+needed, and require agreement after rounding to double precision.
+
+As a separate check, we sample the objective on combined linear and
+geometric grids and refine sampled minima by bounded minimization
+without using the stationarity equation. This search and a third
+calculation, minimizing the equality roots $\rho_n(t)$ directly, agree
+with bisection to all nine decimal places in Table~\ref{tab:pn-numerics}.
+These checks provide numerical evidence for the reported precision.
+
+The implementation of these procedures, together with the tests and
+instructions for reproducing Table~\ref{tab:pn-numerics} and
+Figure~\ref{fig:pn-numerics}, is available in the
+\href{https://github.com/pieromassi/means-and-entropy/tree/main/numerics/shannon_mean}{accompanying numerical code}.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{r r r r r}
+\hline
+\(n\) & \(b_n-1\) & \(\widehat p_n-1\) & \(c_n-1\) & \((\log L)/L\) \\
+\hline
+\(3\)        & 0.732925905 & 0.980599756 & 0.996342483 & 0.085606022 \\
+\(4\)        & 0.685546048 & 0.953418210 & 0.956170200 & 0.235616814 \\
+\(10\)       & 0.569953023 & 0.846443878 & 0.854708931 & 0.362215689 \\
+\(10^2\)     & 0.405941609 & 0.611472331 & 0.648664604 & 0.331622842 \\
+\(10^3\)     & 0.319984463 & 0.463352192 & 0.497249455 & 0.279778981 \\
+\(10^6\)     & 0.203466849 & 0.265181289 & 0.279434696 & 0.190061157 \\
+\(10^{12}\)  & 0.124358478 & 0.147441714 & 0.151972402 & 0.120116411 \\
+\(10^{50}\)  & 0.041577546 & 0.044154856 & 0.044553653 & 0.041223714 \\
+\(10^{100}\) & 0.023723986 & 0.024570148 & 0.024691884 & 0.023622157 \\
+\(10^{300}\) & 0.009478113 & 0.009615830 & 0.009633972 & 0.009464456 \\
+\hline
+\end{tabular}
+\caption{Analytic bounds, estimated sharp exponent, and leading term.
+The entries are rounded to nine decimal places.}
+\label{tab:pn-numerics}
+\end{table}
+
+Table~\ref{tab:pn-numerics} shows what is gained by optimizing the
+trial point. Relative to \(\widehat p_n-1\), the excess
+\(c_n-\widehat p_n\) is about \(0.29\%\) at \(n=4\), \(7.32\%\) at
+\(n=10^3\), and \(0.19\%\) at \(n=10^{300}\). The leading term
+converges more slowly. The ratio \((\widehat p_n-1)L/\log L\) is
+approximately \(1.395\) at \(10^6\), \(1.040\) at \(10^{100}\), and
+\(1.016\) at \(10^{300}\), as illustrated in
+Figure~\ref{fig:pn-numerics}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/pn_comparison.pdf}
+  \caption{The estimated offset \(\widehat p_n-1\) and its bounds
+  against \(L=\log n\) (top), and the ratio
+  \((\widehat p_n-1)L/\log L\) (bottom).}
+  \label{fig:pn-numerics}
+\end{figure}

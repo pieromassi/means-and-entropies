@@ -1,0 +1,20 @@
+\paragraph{Sharp tail bound at fixed Shannon mean.}
+For \(t>s>0\), write \(r=t/s\). Then
+\begin{equation}\label{eq:tail}
+ P(Y\ge t)\le B(r):=\frac1{1+er\log r}.
+\end{equation}
+Indeed, \(Z=Y/s\) satisfies \(\mathbb E[Z\log Z]=0\).
+The function \(h(z)=z\log z\) has minimum \(-1/e\) at \(1/e\)
+and is increasing for \(z\ge1\), so
+\[
+ \mathbf 1_{\{Z\ge r\}}\le\frac{h(Z)+1/e}{r\log r+1/e}.
+\]
+Taking expectations proves the bound. Equality holds by assigning mass
+\(B(r)\) to \(t\) and the remaining mass to \(s/e\), which balances
+the logarithmic moment. For \(0<t\le s\), the upper bound is \(1\),
+attained by \(Y=s\). Sharpness for absolute deviations from the true
+mean follows from \(X=a+\varepsilon Y\) with an independent symmetric
+random sign \(\varepsilon\). The maximizing law can depend on \(t\).
+This is a one-moment instance of an optimization problem over laws
+\cite{bertsimas}.
+

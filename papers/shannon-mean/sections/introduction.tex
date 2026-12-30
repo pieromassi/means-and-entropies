@@ -1,0 +1,117 @@
+\pdfbookmark[1]{Introduction}{introduction}
+\section*{Introduction}
+Choose one of $n\ge2$ positive observations with probability
+proportional to its size. The geometric mean under this sampling
+rule and the ordinary power mean of order $p\ge1$ are
+\[
+  \Sh(x)
+  =\exp\!\left(\frac{\sum_j x_j\log x_j}{\sum_j x_j}\right),
+  \qquad
+  H_p(x)=\left(\frac1n\sum_j x_j^p\right)^{1/p}.
+\]
+Put $B=\sum_j x_j$ and $q_j=x_j/B$. If
+$\ent(q)=-\sum_j q_j\log q_j$ denotes Shannon entropy, then
+\[
+  \log\Sh(x)=\sum_j q_j\log(Bq_j)
+    =\log B-\ent(q).
+\]
+Thus $\Sh(x)=Be^{-\ent(q)}$, which motivates our term \emph{Shannon mean}.
+Since $H_1(x)=B/n$, for the uniform law $u_n$ we also have
+\[
+  \log\frac{\Sh(x)}{H_1(x)}
+  =\log n-\ent(q)=D_1(q\|u_n).
+\]
+At fixed total mass, the Shannon mean increases as entropy decreases. Its ratio to the arithmetic mean is the exponential of the divergence
+from the uniform law.
+
+Jensen's inequality
+gives $H_1\le\Sh$. For two observations even the
+quadratic mean is a lower bound. Adding a third observation changes
+the answer, as the small example
+$H_2(3,3,4)>\Sh(3,3,4)$ shows.
+We seek the largest order $p_n$ for which $H_{p_n}(x)\le
+\Sh(x)$ holds for every positive vector of length $n$.
+
+In the comparison theory of Gini means the question is when
+$G_{p,0}^{[n]}\le G_{1,1}^{[n]}$. The classical criteria give
+the sharp order $2$ in dimension two and $1$ when the same order
+must work in all dimensions. Gr\"unwald and P\'ales
+\cite[Theorems~2 and~4]{gp} also show that every comparison
+valid in dimension $n+1$ holds in dimension $n$.
+The quadratic and Shannon means on $(1,4)$ give a counterexample
+to their bounded-interval endpoint criterion
+(Proposition~\ref{prop:gini-endpoint}), alongside the independent
+online example in \cite{endpoint}.
+From the entropy viewpoint, normalizing the entries to sum to one
+turns the same question into a linear bound on Shannon entropy
+in terms of R\'enyi entropy. The extremal results of
+Berry and Sanders \cite{bs} and Sakai and Iwata \cite{si}
+give the one-large-entry profile that maximizes the power mean at
+fixed Shannon entropy. We optimize over the admissible order itself
+in each dimension.
+
+\paragraph{The sharp order.}
+Each additional observation strictly lowers the best order.
+Writing $L=\log n$, we prove
+\[
+  2=p_2>p_3>\cdots>1,\qquad
+  p_n=1+\frac{\log L}{L}
+          +O\!\left(\frac{(\log L)^2}{L^2}\right).
+\]
+In particular, the sets of valid Gini comparisons shrink strictly
+at every step, even on a prescribed positive interval with nonempty
+interior. The key is a nonconstant equality vector at the sharp
+exponent $p_n$ for $n\ge3$. Appending the common value of the two means
+preserves equality, and a small decrease in the appended entry
+breaks the comparison. The one-large-entry profile gives an explicit
+one-variable minimization
+(Theorems~\ref{thm:main}, \ref{thm:bounds} and
+\ref{thm:scalar}, Corollary~\ref{cor:gini}). The minimizer is unique, so all nonconstant
+equality vectors at the sharp order are equivalent under scaling and
+permutation (Proposition~\ref{prop:unique-profile}).
+The derivative changes sign only once, which allows us to locate
+the global minimum by bisection.
+For a fixed finite reference law with at least two positive-mass
+atoms, the least positive atom mass plays the role of $1/n$.
+A bound on the density relative to the reference law leads
+to a different sharp order (Section~\ref{sec:weighted-extension}).
+
+\paragraph{From moments to tails.}
+If $s=\Sh(x)$ and $t>s$, Markov's inequality gives
+\[
+  \frac1n\#\{j:x_j\ge t\}\le (s/t)^{p_n}.
+\]
+Every entry contributes to the moment, whereas the count ignores
+all entries below $t$. This permits a strict improvement.
+The largest exponent valid for every $x$ and
+$t>s$ is
+\[
+ q_n=\frac{\log n}{W((n-1)/e)}>p_n,\qquad
+ q_n-p_n\sim\frac1{\log n},
+\]
+where $W(z)e^{W(z)}=z$ and $W(z)\ge0$ for $z\ge0$.
+The determining case is a single observation at the threshold
+(Theorem~\ref{thm:count-order}).
+
+\paragraph{A common scale.}
+The difference between the two exponents becomes visible on
+exponentiation. We have
+\[
+  n^{p_n-1}\sim\log n,\qquad n^{q_n-1}\sim e\log n.
+\]
+There is a probabilistic reason to single out this scale.
+A nonnegative random variable $Y$ with $0<\mathbb E Y<\infty$
+and $\mathbb E[Y\log^+Y]<\infty$ may have no finite moment of
+order greater than one. Yet the empirical power means of independent
+copies of $Y$ converge almost surely to $\mathbb E Y$ at both
+orders. More generally, for a deterministic sequence of finite
+orders $r_n\ge1$, this holds for every such law exactly when
+$n^{r_n-1}=O(\log n)$. The criterion is unchanged if one asks
+only for convergence in probability
+(Theorem~\ref{thm:varying-order-slln}).
+
+The numerical implementation accompanying this paper, including the scripts
+used to reproduce the reported tables and figures, is available in the
+project repository at \url{https://github.com/pieromassi/means-and-entropies}.
+The repository also provides a framework for subsequent work on means,
+entropy inequalities and their applications.

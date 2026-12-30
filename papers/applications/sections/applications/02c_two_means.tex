@@ -1,0 +1,58 @@
+\paragraph{When the arithmetic mean is also known.}
+Suppose a finite sample has arithmetic mean \(\mu>0\) and Shannon
+mean \(s\). The two sums used to evaluate \(s\) also determine \(\mu\).
+Retaining both can tighten \eqref{eq:exact-count}. Put \(D=\log(s/\mu)\),
+\(a=t/\mu>e^D\), and define
+\[
+ g_a(b)=ab\log a+(1-ab)\log\frac{1-ab}{1-b},\qquad 0\le b\le1/a,
+\]
+using continuity at the right endpoint. Thus
+\(g_a(b)=\operatorname{kl}(ab\Vert b)\), where
+\[
+ \operatorname{kl}(x\Vert b)
+ =x\log(x/b)+(1-x)\log((1-x)/(1-b)).
+\]
+The same two-group entropy constraint
+appears in Fano's inequality with list decoding \cite[Eq.~(11)]{sakai}.
+
+\begin{proposition}[Two prescribed means]\label{prop:joint}
+For \(1\le k<n\), at least \(k\) entries can reach \(t\) with the
+prescribed means if and only if \(b=k/n\) satisfies \(ab\le1\)
+and \(g_a(b)\le D\). Among arbitrary laws with these means the largest
+tail probability is the unique solution of \(g_a(b)=D\) in \([0,1/a]\).
+\end{proposition}
+\begin{proof}
+Normalize by \(\mu\), so the variable \(Z\) has mean one and
+\(\mathbb E[Z\log Z]=D\). On a set of probability \(b>0\) where \(Z\ge a\),
+let \(x\) be the contribution of the set to the mean. Then
+\(1\ge x\ge ab>b\). Jensen's inequality on each group gives
+\[
+ D\ge x\log(x/b)+(1-x)\log((1-x)/(1-b))\ge g_a(b),
+\]
+since the middle expression increases for \(x>b\).
+The minimum is realized by values \(a\) and \(d=(1-ab)/(1-b)\).
+For a sample, start with \(k\) entries at \(a\) and the remaining
+\(n-k\) at \(d\). Continuously transfer the mass of the lower group
+to one of the \(k\) upper entries. At the end every nonzero value is
+at least \(a\), so the logarithmic moment is at least \(\log a>D\).
+Continuity realizes the required \(D\) along the path.
+
+For \(0<b<1/a\), \(g_a'(b)=a\log(a/d)-a+d>0\).
+The endpoint values are \(0\) and \(\log a\). At the root, the two
+values above give an extremal law, with the constant law when \(D=0\).
+\end{proof}
+
+For \(n=100\), \(t=5s\) and \(D=0.1\), the costs of one and two
+exceedances are approximately \(0.05025\) and \(0.10272\).
+Thus the maximum falls from four in \eqref{eq:exact-count} to one.
+Figure~\ref{fig:joint-count} shows why neither small nor large \(D\) favors
+many exceedances. For small \(D\) the observations are close to equal.
+For large \(D\) their total mass \(nse^{-D}\) is small at fixed \(s\).
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{joint_tail_counts.pdf}
+\caption{Largest attainable number of entries at least \(5s\) among 100.
+The dashed line uses only the Shannon mean. The step function also uses
+the arithmetic mean. At a jump the higher count is attainable.}
+\label{fig:joint-count}
+\end{figure}

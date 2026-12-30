@@ -1,0 +1,25 @@
+\paragraph{Example.}
+Take \(\omega=20\) and \(v=(0.15,0,\ldots,0)\) with ten actions. Here
+\(T_\beta=0.15/(1+9e^{-0.15\beta})\) and \(M_{20}=\log((e^3+9)/10)/20\).
+Table~\ref{tab:policy} compares the two uniform thresholds with the
+root for this particular vector.
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.16}\begin{tabular}{@{}lcrr@{}}
+\hline
+Requirement & Inverse temperature & \(\beta\) & \(T_\beta(v)\)\\
+\hline
+All rank comparisons, every vector & \(20/q_{10}\) & 9.56319 & 0.04771\\
+Exact match, given vector & \(\beta_*(v,20)\) & 10.69304 & 0.05338\\
+Reach mellowmax, every vector & \(20/p_{10}\) & 10.83163 & 0.05410\\
+\hline
+\end{tabular}
+\caption{Inverse temperatures and expected scores for ten actions at
+\(\omega=20\). The fixed parameters are sharp over all score vectors.}
+\label{tab:policy}
+\end{table}
+The entries are rounded, with \(p_{10}\) estimated as in
+the numerical evaluation in \cite{shannon-mean}. At \(\beta=10\) every rank comparison
+holds, yet \(T_{10}\simeq0.04986<M_{20}\). The threshold \(\omega/q_n\) is a
+uniform guarantee for the rank comparisons. An individual vector can match
+mellowmax at an even smaller \(\beta\).

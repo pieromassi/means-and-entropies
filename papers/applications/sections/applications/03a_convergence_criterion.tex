@@ -1,0 +1,66 @@
+In proving that \(H_{p_n}\to\mu\) almost surely, we assumed that
+\(\mathbb E Y^{1+\delta}<\infty\) for some \(\delta>0\).
+The same logarithmic moment that ensures convergence of \(s_n\)
+already suffices. We determine which sequences of orders admit this
+conclusion for every such law.
+
+\begin{theorem}\label{thm:moving}
+Let \(r_n\ge1\) be deterministic. For every nonnegative \(Y\) with
+\(0<\mu=\mathbb E Y<\infty\) and \(\mathbb E[Y\log^+Y]<\infty\),
+let \(Y_1,Y_2,\ldots\) be independent copies of \(Y\).
+The following conditions are equivalent.
+\begin{enumerate}
+\item[\rm (i)] \(n^{r_n-1}=O(\log n)\).
+\item[\rm (ii)] \(H_{r_n}(Y_1,\ldots,Y_n)\to\mu\) almost surely for every such law.
+\item[\rm (iii)] The same convergence holds in probability for every such law.
+\end{enumerate}
+In particular, \(r_n=p_n\) and \(r_n=q_n\) satisfy these conditions.
+\end{theorem}
+\begin{proof}
+Assume (i) and set \(d_n=r_n-1\). Then \(d_n\to0\), and almost surely
+\(\max_{i\le n}Y_i\le\sum_{i\le n}Y_i\le Cn\) eventually for any
+fixed \(C>\mu\). For \(e\le y\le Cn\), the function
+\(y^{d_n}/\log y\) has its maximum at an endpoint, since its derivative
+has the sign of \(d_n\log y-1\). At \(e\) the ratio tends to one. At \(Cn\) it is bounded
+because \(C^{d_n}\to1\) and \(n^{d_n}=O(\log n)\).
+Hence \(y^{r_n}\le K y\log y\) on this interval, with \(K\)
+independent of large \(n\).
+
+For every integer \(M\ge3\), \(y^{r_n}\to y\) uniformly on \([0,M]\).
+Applying the strong law to the tail above \(M\), on a common event of
+probability one we get
+\[
+ \limsup_n\left|\frac1n\sum_{i=1}^n(Y_i^{r_n}-Y_i)\right|
+ \le (K+1)\mathbb E[Y\log Y\,\one_{\{Y>M\}}].
+\]
+Letting \(M\to\infty\) shows that the empirical \(r_n\)-moment
+converges almost surely to \(\mu\). Since \(1/r_n\to1\), this proves
+(ii), which implies (iii).
+
+For the converse, suppose (i) fails. Then
+\[
+  \frac{n^{1-1/r_n}}{\log n}
+  \quad\text{is unbounded}.
+\]
+Indeed, if it were bounded, then \(h_n=1-1/r_n\) would satisfy
+\(0\le h_n\le(\log\log n+O(1))/\log n\). It would follow that
+\((r_n-1)\log n=h_n\log n+O(h_n^2\log n)\le\log\log n+O(1)\),
+contrary to assumption.
+
+Choose increasing integers \(n_j\ge3\) such that, for
+\(a_j=n_j^{1/r_{n_j}}\),
+\(\sum_j a_j\log n_j/n_j<1/2\). Put mass \(1/n_j\) at \(a_j\)
+for each \(j\) and the remaining mass at zero, combining any coincident
+atoms. Since \(1\le a_j\le n_j\), this defines a law with
+\(0<\mu<1/2\) and \(\mathbb E[Y\log^+Y]<\infty\). Yet
+\[
+ P\{H_{r_{n_j}}(Y_1,\ldots,Y_{n_j})\ge1\}
+ \ge 1-(1-1/n_j)^{n_j}\longrightarrow 1-e^{-1}.
+\]
+Indeed, a single occurrence of \(a_j\) contributes one to the empirical
+\(r_{n_j}\)-moment. This contradicts (iii).
+
+Finally,
+Theorem~\ref{thm:bounds} gives \(n^{p_n-1}\sim\log n\), and the proof
+of Theorem~\ref{thm:count-order} gives \(n^{q_n-1}\sim e\log n\).
+\end{proof}

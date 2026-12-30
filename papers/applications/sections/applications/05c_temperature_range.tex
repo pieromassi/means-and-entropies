@@ -1,0 +1,20 @@
+\paragraph{A range bound for the matching temperature.}
+For a nonconstant score vector with positive base weights let
+\(d=\omega(\max v_i-\min v_i)\) and
+\(C(d)=d^{-1}\log((e^d-1)/d)\). Then
+\[
+  1-C(d)\le\beta_*/\omega\le C(d).
+\]
+Indeed \(1/2<C(d)<1\) by strict Jensen applied to the exponential
+of a uniform variable on \([0,d]\) and its upper bound \(e^d\).
+Set \(p=1/C(d)\), \(\beta=\omega/p\), and normalize
+\(e^{\beta v}\) by its weighted mean. The resulting density is bounded
+by \(M=e^{d/p}\), and \(1+pM\log M=1+dM=e^d=M^p\).
+Proposition~\ref{prop:bounded} gives the upper estimate. Under the
+base law tilted by \(e^{\omega v}\), the scores \(-v\) have target
+\(-M_{\omega,w}(v)\) and matching parameter \(\omega-\beta_*\).
+Applying the upper estimate again gives the lower one.
+
+For example, at \(d=0.1\) these endpoints are approximately
+\(0.49583\) and \(0.50417\). The upper endpoint can always be replaced
+by \(\min\{C(d),1/p(w)\}\).

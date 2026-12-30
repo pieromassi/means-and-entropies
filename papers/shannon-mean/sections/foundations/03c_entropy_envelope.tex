@@ -1,0 +1,45 @@
+\subsubsection{Reduction at fixed entropy}
+For \(1/n\le w\le1\), put
+\[
+ v_n(w)=\left(w,\frac{1-w}{n-1},\ldots,\frac{1-w}{n-1}\right).
+\]
+Its Shannon entropy decreases continuously from \(\log n\) to zero:
+its derivative in the interior is \(\log((1-w)/((n-1)w))<0\).
+Hence each entropy level specifies exactly one such vector.
+
+\begin{proposition}[One-variable test from the entropy envelope]\label{prop:envelope}
+Fix \(n\ge2\) and \(p>1\). Then \(p\in\mathcal A_n\) if and only if
+\[
+ n^{-1/p}\|v_n(w)\|_p\le e^{-\ent(v_n(w))}
+ \qquad\text{for every }1/n\le w\le1 .
+\]
+For \(n\ge3\) there is equality at \(p=p_n\) for some \(1/n<w<1\).
+\end{proposition}
+\begin{proof}
+Normalize to total mass one. At fixed Shannon entropy the right side
+is fixed, whereas \(H_p(q)=n^{-1/p}\|q\|_p\). Sakai and Iwata
+\cite[Thm.~1, (271)]{si} show that \(v_n(w)\) maximizes this norm at
+that entropy. This proves sufficiency; necessity follows by testing
+these vectors, using continuity at the endpoints. For the last assertion,
+normalize the equality point from Lemma~\ref{lem:interior}. Its entropy
+lies strictly between zero and \(\log n\). At that entropy the maximizing
+vector can only increase \(H_{p_n}\), and admissibility forces equality.
+\end{proof}
+
+This reduction also follows from Berry and Sanders \cite[Thm.~1]{bs}.
+Take \(g(t)=-t\log t\) and \(f(t)=t^p\). Writing \(s=g'(t)\) gives
+\(f'((g')^{-1}(s))=p e^{-(p-1)(s+1)}\), strictly convex for \(p>1\).
+Their maximum of \(\sum f(q_j)\) at fixed \(\sum g(q_j)\) thus has the
+displayed form. For \(p=2\), Harremo\"es and Tops\o e \cite{ht}
+determined the full diagram of Shannon entropy and collision probability.
+Harremo\"es \cite{har} treated joint ranges of several R\'enyi entropies.
+
+The entropy envelopes identify a maximizing profile at each fixed
+entropy and order. The threshold problem asks for the largest order at
+which the line in \eqref{eq:entropyline}, through the uniform point,
+still bounds the entire envelope. By homogeneity, the interior of the
+test family can be written \((e^t,1,\ldots,1)\) with
+\(t=\log((n-1)w/(1-w))>0\), the parameterization used in
+Section~\ref{sec:upper}. The direct argument in
+Theorem~\ref{thm:scalar} identifies every nonconstant equality vector
+at the threshold.

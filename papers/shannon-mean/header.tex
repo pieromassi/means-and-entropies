@@ -1,0 +1,28 @@
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=1in,vmargin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\reviewnote}[1]{\textcolor{violet!80!black}{[REVIEW: #1]}}
+\usepackage{imakeidx}
+\hypersetup{pdftitle={Sharp power-mean and tail exponents for the Shannon mean}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{example}{Example}
+
+\DeclareMathOperator{\Sh}{Sh}
+\DeclareMathOperator{\LS}{LS}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ent}{\mathcal H}
+
+\AddToHook{env/thebibliography/begin}{\small}
